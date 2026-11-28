@@ -155,9 +155,9 @@ export const MESSAGES = {
   },
   escalate_caregiver: {
     review: "pending",
-    en: "{patient} hasn't confirmed the {slot} medicines yet:\n{list}",
-    hi: "{patient} ने {slot} की दवाइयों की पुष्टि अभी तक नहीं की:\n{list}",
-    bn: "{patient} এখনও {slot}-এর ওষুধ নিশ্চিত করেননি:\n{list}",
+    en: "{patient} hasn't confirmed the {slot} medicines yet:\n{list}\nPlease check in with them.",
+    hi: "{patient} ने {slot} की दवाइयों की पुष्टि अभी तक नहीं की:\n{list}\nएक बार उनसे पूछ लें।",
+    bn: "{patient} এখনও {slot}-এর ওষুধ নিশ্চিত করেননি:\n{list}\nএকবার ওঁর খোঁজ নিন।",
   },
   expiry_30: {
     review: "pending",
@@ -249,6 +249,42 @@ export const MESSAGES = {
     hi: "इस हफ़्ते {patient}: {total} में से {taken} खुराक की पुष्टि, {missed} छूटीं।\n{extra}",
     bn: "এই সপ্তাহে {patient}: {total}টার মধ্যে {taken}টা ডোজ নিশ্চিত, {missed}টা বাদ।\n{extra}",
   },
+  consent: {
+    review: "pending",
+    en: "Patti Pehchaan keeps photos of your medicines, their names, batch and expiry, and the schedule you set, so it can label them and remind you. Only family members you add can see them. Is that okay?",
+    hi: "Patti Pehchaan आपकी दवाइयों की फ़ोटो, उनके नाम, बैच, एक्सपायरी और आपका तय किया समय सँभालकर रखता है, ताकि लेबल बना सके और याद दिला सके। इन्हें सिर्फ़ वही परिवार वाले देख सकते हैं जिन्हें आप जोड़ें। क्या यह ठीक है?",
+    bn: "Patti Pehchaan আপনার ওষুধের ছবি, নাম, ব্যাচ, মেয়াদ আর আপনার ঠিক করা সময় রেখে দেয়, যাতে লেবেল বানাতে ও মনে করাতে পারে। শুধু আপনি যাঁদের যোগ করবেন সেই পরিবারের লোকেরাই দেখতে পাবেন। এতে আপনি রাজি?",
+  },
+  consent_declined: {
+    review: "pending",
+    en: "Okay, nothing is saved. Send Hi any time if you change your mind.",
+    hi: "ठीक है, कुछ भी सेव नहीं हुआ। मन बदले तो कभी भी Hi भेजें।",
+    bn: "ঠিক আছে, কিছুই সেভ হয়নি। মত বদলালে যেকোনো সময় Hi পাঠান।",
+  },
+  duplicate_salt_warning: {
+    review: "pending",
+    en: "{name} has the same medicine ({salt}) as {other}, already in your cabinet. Please check with your doctor that both are meant to be taken.",
+    hi: "{name} में वही दवा ({salt}) है जो आपकी अलमारी की {other} में है। डॉक्टर से पक्का कर लें कि दोनों लेनी हैं।",
+    bn: "{name}-এ সেই একই ওষুধ ({salt}) আছে যা আপনার তাকের {other}-এ আছে। দুটোই খাওয়ার কথা কিনা ডাক্তারের কাছে নিশ্চিত হয়ে নিন।",
+  },
+  schedule_none: {
+    review: "not_medical",
+    en: "No reminder time is set for it yet.",
+    hi: "इसके लिए अभी कोई समय तय नहीं है।",
+    bn: "এর জন্য এখনও কোনো সময় ঠিক করা নেই।",
+  },
+  schedule_line: {
+    review: "pending",
+    en: "Your schedule: {slots}, {food}.",
+    hi: "आपका समय: {slots}, {food}।",
+    bn: "আপনার সময়: {slots}, {food}।",
+  },
+  fix_saved: {
+    review: "not_medical",
+    en: "Updated.",
+    hi: "बदल दिया।",
+    bn: "বদলে দিলাম।",
+  },
 } satisfies Record<string, Entry>;
 
 export type MessageKey = keyof typeof MESSAGES;
@@ -257,6 +293,8 @@ export type MessageKey = keyof typeof MESSAGES;
 export const LABELS = {
   btn_confirm: { review: "not_medical", en: "Yes, correct", hi: "हाँ, सही है", bn: "হ্যাঁ, ঠিক আছে" },
   btn_fix: { review: "not_medical", en: "Fix something", hi: "कुछ ठीक करें", bn: "কিছু ঠিক করুন" },
+  btn_agree: { review: "not_medical", en: "I agree", hi: "मैं सहमत हूँ", bn: "আমি রাজি" },
+  btn_decline: { review: "not_medical", en: "No thanks", hi: "नहीं, धन्यवाद", bn: "না, ধন্যবাদ" },
   btn_taken: { review: "not_medical", en: "Taken", hi: "ले ली", bn: "খেয়েছি" },
   btn_later: { review: "not_medical", en: "Later", hi: "बाद में", bn: "পরে" },
   btn_skip: { review: "not_medical", en: "Skip", hi: "छोड़ें", bn: "বাদ দিন" },
