@@ -1,0 +1,12 @@
+# Supabase CLI project config (local dev). Hosted project: Mumbai (ap-south-1).
+project_id = "patti-pehchaan"
+
+[db]
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+
+[auth.sms]
+enable_signup = false

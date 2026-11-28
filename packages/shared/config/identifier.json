@@ -1,0 +1,8 @@
+{
+  "_doc": "Closed-set identifier thresholds. Single source of truth, read by services/ml (pp_ml/identify/decision.py) and packages/shared. Recalibrate on the home evaluation set before launch.",
+  "t_answer": 0.85,
+  "margin": 0.15,
+  "t_none": 0.5,
+  "knn_k": 20,
+  "rerank_top_n": 3
+}
