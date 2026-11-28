@@ -1,5 +1,5 @@
 -- Patti Pehchaan core schema. Every tenant row carries household_id (RLS in 0002).
--- Source of truth for docs/diagrams/er.md. Change both together.
+-- Source of truth for docs/diagrams/er-diagram.md. Change both together.
 
 create extension if not exists vector;
 create extension if not exists pg_trgm;
