@@ -1,0 +1,16 @@
+{
+  "is_medicine": true,
+  "brand_name": "Dolo-650",
+  "salts": [{ "name": "Paracetamol", "strength": "650 mg" }],
+  "strength": "650 mg",
+  "dosage_form": "tablet",
+  "batch_number": "DOBS3975",
+  "expiry_text": "EXP. DEC. 26",
+  "mfg_text": "MFG. JAN. 25",
+  "manufacturer": "Micro Labs Ltd.",
+  "mrp_inr": null,
+  "is_cut_piece": false,
+  "h2_qr_present": false,
+  "blurry": false, "glare": false, "cropped": false,
+  "confidences": { "brand_name": 0.98, "salts": 0.96, "strength": 0.96, "batch_number": 0.85, "expiry": 0.9, "manufacturer": 0.9 }
+}
