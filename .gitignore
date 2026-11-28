@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 coverage/
 .DS_Store
+*.egg-info/
+.data/
