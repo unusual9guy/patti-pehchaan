@@ -22,6 +22,7 @@ import {
   type Food,
   type Language,
   type MessageKey,
+  type RetakeReason,
   type ScheduleSlot,
   type Slot,
 } from "@pp/shared";
@@ -179,12 +180,12 @@ const consentPrompt = (c: Ctx) =>
 
 // ---------------------------------------------------------------- capture (strip photo -> draft medicine)
 
-const RETAKE_KEY: Record<string, MessageKey> = {
+const RETAKE_KEY: Record<RetakeReason, MessageKey> = {
   blurry: "retake_blurry",
   glare: "retake_glare",
   cropped: "retake_cropped",
   not_medicine: "retake_not_medicine",
-  cut_piece: "retake_cut_piece",
+  cut_piece_missing_details: "retake_cut_piece",
   unreadable: "retake_unreadable",
 };
 

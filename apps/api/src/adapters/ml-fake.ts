@@ -50,7 +50,7 @@ export const FAKE_EXTRACTIONS: Record<string, ExtractResponse> = {
   },
   cut_piece: {
     fields: fields({ brand_name: "Telma 40", is_cut_piece: true }), confidences: { ...ok, expiry: 0 }, image_quality: clean,
-    needs_retake_reason: "cut_piece", model: "fake-ml", latency_ms: 1,
+    needs_retake_reason: "cut_piece_missing_details", model: "fake-ml", latency_ms: 1,
   },
   not_medicine: {
     fields: fields({}), confidences: { ...ok, brand_name: 0, salts: 0 }, image_quality: clean,

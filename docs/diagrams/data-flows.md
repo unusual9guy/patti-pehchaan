@@ -48,7 +48,7 @@ sequenceDiagram
   alt ML error or timeout
     ML-->>EN: 502 extractor_failed
     EN->>WA: text error_generic
-  else needs_retake_reason set: blurry, glare, cropped, not_medicine, cut_piece, unreadable
+  else needs_retake_reason set: blurry, glare, cropped, not_medicine, cut_piece_missing_details, unreadable
     EN->>DB: insert extractions with needs_retake_reason, input_r2_keys empty
     EN->>WA: text retake_reason, photo NOT stored
   else readable
