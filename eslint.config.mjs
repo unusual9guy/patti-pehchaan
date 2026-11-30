@@ -11,4 +11,12 @@ export default tseslint.config(
       "no-console": ["error", { allow: ["warn", "error", "info"] }],
     },
   },
+  {
+    // CLI scripts run on Node and print to stdout.
+    files: ["scripts/**/*.mjs", "apps/*/scripts/**/*.ts"],
+    languageOptions: {
+      globals: { console: "readonly", process: "readonly", URL: "readonly", Buffer: "readonly", globalThis: "readonly" },
+    },
+    rules: { "no-console": "off" },
+  },
 );

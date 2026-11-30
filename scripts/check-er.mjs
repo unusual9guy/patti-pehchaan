@@ -17,7 +17,7 @@ for (const [, table, body] of tables) {
     bad++;
   }
 }
-const entities = [...md.matchAll(/\n  (\w+) \{\n/g)].length;
+const entities = [...md.matchAll(/\n {2}(\w+) \{\n/g)].length;
 if (entities !== tables.length) { console.error(`diagram has ${entities} entities, migration ${tables.length} tables`); bad++; }
 if (bad) process.exit(1);
 console.log(`er-diagram matches ${tables.length} tables`);

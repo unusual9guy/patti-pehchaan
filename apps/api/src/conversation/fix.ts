@@ -38,7 +38,7 @@ export function parseFix(text: string): Fix | null {
   for (const [field, keys] of Object.entries(KEYS) as [Fix["field"], string[]][]) {
     for (const k of [...keys].sort((a, b) => b.length - a.length)) {
       if (!t.toLowerCase().startsWith(k)) continue;
-      const rest = t.slice(k.length).replace(/^\s*[:=\-]?\s*/, "").trim();
+      const rest = t.slice(k.length).replace(/^\s*[:=-]?\s*/, "").trim();
       if (!rest) return null;
       if (field === "expiry") {
         const v = parseExpiry(rest);
