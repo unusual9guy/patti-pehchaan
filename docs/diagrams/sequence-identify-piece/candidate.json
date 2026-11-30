@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Identify a loose piece (closed-set)",
+    "output": "docs/diagrams/sequence-identify-piece/sequence-identify-piece.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1050,
+      672
+    ]
+  },
+  "participants": [
+    {
+      "id": "patient",
+      "type": "external",
+      "label": "Patient",
+      "sublabel": "WhatsApp"
+    },
+    {
+      "id": "meta",
+      "type": "cloud",
+      "label": "Meta WA",
+      "sublabel": "Cloud API"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "api",
+      "sublabel": "Conversation Engine"
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2",
+      "sublabel": "private photos"
+    },
+    {
+      "id": "ml",
+      "type": "backend",
+      "label": "ml",
+      "sublabel": "identifier"
+    },
+    {
+      "id": "emb",
+      "type": "backend",
+      "label": "Embedding",
+      "sublabel": "image model"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "pgvector"
+    },
+    {
+      "id": "gem",
+      "type": "cloud",
+      "label": "Gemini",
+      "sublabel": "pairwise re-rank"
+    },
+    {
+      "id": "dash",
+      "type": "frontend",
+      "label": "Dashboard",
+      "sublabel": "caregiver"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "patient",
+      "to": "meta",
+      "y": 165,
+      "label": "photo of loose piece",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "meta",
+      "to": "api",
+      "y": 193,
+      "label": "webhook: image",
+      "variant": "default"
+    },
+    {
+      "id": "m3",
+      "from": "api",
+      "to": "r2",
+      "y": 221,
+      "label": "store photo",
+      "variant": "default"
+    },
+    {
+      "id": "m4",
+      "from": "api",
+      "to": "ml",
+      "y": 249,
+      "label": "identify(photo, household)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m5",
+      "from": "ml",
+      "to": "emb",
+      "y": 277,
+      "label": "embed photo (vector)",
+      "variant": "default"
+    },
+    {
+      "id": "m7",
+      "from": "ml",
+      "to": "pg",
+      "y": 305,
+      "label": "match_reference_images",
+      "variant": "security"
+    },
+    {
+      "id": "m8",
+      "from": "pg",
+      "to": "ml",
+      "y": 333,
+      "label": "ranked candidates",
+      "variant": "return"
+    },
+    {
+      "id": "m9",
+      "from": "ml",
+      "to": "gem",
+      "y": 361,
+      "label": "pairwise re-rank",
+      "variant": "default"
+    },
+    {
+      "id": "m10",
+      "from": "gem",
+      "to": "ml",
+      "y": 389,
+      "label": "rerank scores",
+      "variant": "return"
+    },
+    {
+      "id": "m11",
+      "from": "ml",
+      "to": "api",
+      "y": 417,
+      "label": "decision + candidates",
+      "variant": "return"
+    },
+    {
+      "id": "m12",
+      "from": "api",
+      "to": "meta",
+      "y": 445,
+      "label": "reply: name + schedule / ask chemist",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m14",
+      "from": "api",
+      "to": "pg",
+      "y": 473,
+      "label": "log identification_request",
+      "variant": "default"
+    },
+    {
+      "id": "m15",
+      "from": "api",
+      "to": "meta",
+      "y": 501,
+      "label": "expired match: alert caregiver",
+      "variant": "dashed"
+    },
+    {
+      "id": "m18",
+      "from": "dash",
+      "to": "api",
+      "y": 529,
+      "label": "Asked photos: mark correct / wrong",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m19",
+      "from": "api",
+      "to": "pg",
+      "y": 557,
+      "label": "save feedback",
+      "variant": "default"
+    }
+  ],
+  "segments": [
+    {
+      "from": 153,
+      "to": 263,
+      "label": "Receive"
+    },
+    {
+      "from": 265,
+      "to": 431,
+      "label": "Identify (household only)"
+    },
+    {
+      "from": 433,
+      "to": 515,
+      "label": "Reply + log"
+    },
+    {
+      "from": 517,
+      "to": 571,
+      "label": "Review"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Decision rule",
+      "items": [
+        "ANSWER: top score >= 0.85 and margin over second >= 0.15 (name + repeat schedule)",
+        "NOT_IN_CABINET: top score < 0.5",
+        "Otherwise ASK_CHEMIST"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Never guesses",
+      "items": [
+        "Search is limited to the household's own reference images",
+        "Below threshold the patient is told to ask the chemist",
+        "Asked photos show the match and confidence to the caregiver"
+      ]
+    }
+  ]
+}

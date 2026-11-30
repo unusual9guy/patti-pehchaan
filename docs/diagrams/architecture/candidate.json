@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Pehchaan planned architecture",
+    "locale": "en",
+    "output": "docs/diagrams/architecture/architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "razorpay",
+      "type": "external",
+      "label": "Razorpay",
+      "sublabel": "subscriptions",
+      "tag": "planned",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Next.js web",
+      "sublabel": "dashboard, counter, admin",
+      "tag": "planned + QR page",
+      "pos": [
+        290,
+        40
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "printer",
+      "type": "external",
+      "label": "Thermal printer",
+      "sublabel": "WebUSB / QZ Tray",
+      "tag": "phase 2",
+      "pos": [
+        590,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "external",
+      "label": "Embeddings",
+      "sublabel": "Vertex / SigLIP",
+      "tag": "planned",
+      "pos": [
+        870,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "wa",
+      "type": "external",
+      "label": "WhatsApp",
+      "sublabel": "patient + caregiver",
+      "tag": "Meta Cloud API",
+      "pos": [
+        40,
+        190
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "api",
+      "sublabel": "Hono, Node 22, webhook + REST",
+      "tag": "Cloud Run, planned",
+      "pos": [
+        290,
+        190
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "ml",
+      "type": "backend",
+      "label": "ml",
+      "sublabel": "FastAPI, Python",
+      "tag": "Cloud Run, planned",
+      "pos": [
+        600,
+        190
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "gemini",
+      "type": "external",
+      "label": "Gemini",
+      "sublabel": "vision to JSON",
+      "tag": "planned",
+      "pos": [
+        870,
+        190
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "worker",
+      "sublabel": "pg-boss jobs",
+      "tag": "Cloud Run, planned",
+      "pos": [
+        40,
+        490
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "Supabase Postgres",
+      "sublabel": "Mumbai: Auth, RLS, pgvector, pg_trgm, pg-boss",
+      "tag": "schema exists",
+      "pos": [
+        600,
+        340
+      ],
+      "size": [
+        420,
+        64
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "cloud",
+      "label": "Cloudflare R2",
+      "sublabel": "photos, label PDFs",
+      "tag": "planned",
+      "pos": [
+        290,
+        340
+      ],
+      "size": [
+        110,
+        64
+      ]
+    },
+    {
+      "id": "tts",
+      "type": "external",
+      "label": "Google Cloud TTS",
+      "sublabel": "bn / hi / en-IN",
+      "tag": "planned",
+      "pos": [
+        40,
+        640
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "shared",
+      "type": "backend",
+      "label": "@pp/shared",
+      "sublabel": "domain lib, i18n copy",
+      "tag": "exists",
+      "pos": [
+        870,
+        490
+      ],
+      "size": [
+        150,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "wa-to-api",
+      "from": "wa",
+      "to": "api",
+      "label": "webhook",
+      "variant": "emphasis"
+    },
+    {
+      "id": "web-to-api",
+      "from": "web",
+      "to": "api",
+      "label": "REST"
+    },
+    {
+      "id": "web-to-printer",
+      "from": "web",
+      "to": "printer",
+      "label": "labels",
+      "variant": "dashed"
+    },
+    {
+      "id": "razorpay-to-api",
+      "from": "razorpay",
+      "to": "api",
+      "label": "webhooks"
+    },
+    {
+      "id": "api-to-ml",
+      "from": "api",
+      "to": "ml",
+      "label": "extract",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ml-to-gemini",
+      "from": "ml",
+      "to": "gemini",
+      "label": "vision JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ml-to-embed",
+      "from": "ml",
+      "to": "embed",
+      "label": "embed"
+    },
+    {
+      "id": "ml-to-pg",
+      "from": "ml",
+      "to": "pg",
+      "label": "catalogue, kNN"
+    },
+    {
+      "id": "api-to-pg",
+      "from": "api",
+      "to": "pg",
+      "label": "confirm, schedule",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-r2",
+      "from": "api",
+      "to": "r2",
+      "label": "photos"
+    },
+    {
+      "id": "worker-to-pg",
+      "from": "worker",
+      "to": "pg",
+      "label": "poll jobs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-to-wa",
+      "from": "worker",
+      "to": "wa",
+      "label": "reminders",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-to-tts",
+      "from": "worker",
+      "to": "tts",
+      "label": "voice"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Exists today",
+      "items": [
+        "packages/shared (@pp/shared): domain types, schedule and alert logic, trilingual copy.",
+        "supabase/migrations: 17-table schema with RLS and match functions.",
+        "Everything else on this page is planned."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Main journey",
+      "items": [
+        "Photo on WhatsApp reaches api by webhook; api stores it in R2 and asks ml to extract.",
+        "ml calls Gemini for structured JSON; caregiver confirms, api writes the schedule.",
+        "worker polls the pg-boss queue and sends WhatsApp reminders, voice notes via TTS."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Deploy and notes",
+      "items": [
+        "api, worker, ml and web run as separate Cloud Run services in asia-south1.",
+        "Web signs in through Supabase Auth directly; RLS is per household.",
+        "Razorpay webhooks land in api (billing); signed URLs only for R2 objects."
+      ]
+    }
+  ]
+}

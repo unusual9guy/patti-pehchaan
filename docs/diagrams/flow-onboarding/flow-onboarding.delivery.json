@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6fb8175c-b409-46a8-9b4e-b79fef553622",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\flow-onboarding\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\flow-onboarding\\flow-onboarding.html",
+  "specification": {
+    "sha256": "8b7250ced6402f9504b8a01f20a4ac9c024cb6885454b8bb513acfa36fe96d30",
+    "bytes": 4229
+  },
+  "artifact": {
+    "sha256": "0d18b535ef18f332fae38156de9abd1c577fdab4843d4d1406840df16d6cb388",
+    "bytes": 851619
+  }
+}

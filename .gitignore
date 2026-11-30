@@ -12,3 +12,11 @@ __pycache__/
 *.pyc
 coverage/
 .DS_Store
+
+# Local tooling (never commit)
+.claude/
+.serena/
+graphify-out/
+
+# PII: partner/lead contact sheet stays local
+docs/business/Pehchaan_leads.xlsx

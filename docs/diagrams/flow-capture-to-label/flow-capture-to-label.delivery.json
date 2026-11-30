@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ed45c042-c999-4f39-b5b8-0745bec71b65",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\flow-capture-to-label\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\flow-capture-to-label\\flow-capture-to-label.html",
+  "specification": {
+    "sha256": "b32a78821aa15528a581e30496d43f750a382b05ee7f9135ed7d63dcb08e6657",
+    "bytes": 4174
+  },
+  "artifact": {
+    "sha256": "8c7c7b05eb2964ba2f219e0c826a27e78ebd5f7c20719fc2bea123a12fc10b56",
+    "bytes": 851940
+  }
+}

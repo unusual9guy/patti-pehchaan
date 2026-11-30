@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "dose_events.status lifecycle",
+    "output": "docs/diagrams/state-dose-event/state-dose-event.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["pending", "taken"],
+  "states": [
+    { "id": "pending", "type": "start", "label": "pending", "sublabel": "reminder sent, awaiting reply", "tag": "SQL default" },
+    { "id": "taken", "type": "success", "label": "taken", "sublabel": "confirmed_at set", "tag": "terminal" },
+    { "id": "snoozed", "type": "waiting", "label": "snoozed", "sublabel": "Later, 30 min", "tag": "SQL" },
+    { "id": "skipped", "type": "neutral", "label": "skipped", "sublabel": "skip_reason optional", "tag": "terminal" },
+    { "id": "missed", "type": "failure", "label": "missed", "sublabel": "window expired", "tag": "terminal" },
+    { "id": "notified", "type": "external", "label": "caregiver notified", "sublabel": "alert unconfirmed_dose", "tag": "side effect" }
+  ],
+  "transitions": [
+    { "id": "pending-taken", "from": "pending", "to": "taken", "label": "thumbs up or Taken" },
+    { "id": "pending-snoozed", "from": "pending", "to": "snoozed", "label": "Later" },
+    { "id": "snoozed-pending", "from": "snoozed", "to": "pending", "label": "re-send", "variant": "dashed" },
+    { "id": "pending-skipped", "from": "pending", "to": "skipped", "label": "Skip + reason" },
+    { "id": "pending-missed", "from": "pending", "to": "missed", "label": "window expires", "variant": "security" },
+    { "id": "missed-notified", "from": "missed", "to": "notified", "label": "alert", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Facts (SQL)",
+      "items": [
+        "status CHECK: pending, taken, skipped, missed, snoozed; default pending",
+        "channel CHECK: whatsapp, dashboard (nullable); also confirmed_at, skip_reason",
+        "unique (schedule_id, slot, scheduled_for); slot morning, afternoon, night"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Inferred (dashed)",
+      "items": [
+        "SQL enforces no transition rules; terminal states are by convention",
+        "snoozed back to pending and the missed to alert link come from PRD prose",
+        "Whether snoozed can go straight to taken is not specified"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Not in SQL",
+      "items": [
+        "The confirmation window length is a config value, not a column",
+        "Quiet hours and max nudges (PRD story 54) shape re-sends"
+      ]
+    }
+  ]
+}

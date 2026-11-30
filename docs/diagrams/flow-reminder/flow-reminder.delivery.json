@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "435f17a8-2545-480c-bb30-c561c6289358",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\flow-reminder\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\flow-reminder\\flow-reminder.html",
+  "specification": {
+    "sha256": "b929cc10ac7c8c8cfae3adaef6b83f65302034299fd093e4e2ff94ee75a7e92b",
+    "bytes": 4232
+  },
+  "artifact": {
+    "sha256": "e53ef368da4ba20d1fff4bedd31a76817ab1484af0718afeefd78d9ad4e9e4f1",
+    "bytes": 851708
+  }
+}

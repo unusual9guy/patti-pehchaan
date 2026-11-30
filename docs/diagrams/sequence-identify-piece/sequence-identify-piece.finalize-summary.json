@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\candidate.json",
+    "sha256": "db4ee00cd1a5e3960a4ed6f8ed8a9006063dae0bfe34926760471342012f0fe1",
+    "bytes": 4594
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\sequence-identify-piece.html",
+    "sha256": "ca98e111ea9b21b47e632533949b1071faf56f1184ff4539129bef9a1d8e24d6",
+    "bytes": 843764
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\sequence-identify-piece.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\sequence-identify-piece.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\sequence-identify-piece.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4132,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

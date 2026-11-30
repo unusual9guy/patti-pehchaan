@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "881c13c2-ae44-4ffd-8ae2-817b261c5f1f",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\state-medicine.html",
+  "specification": {
+    "sha256": "421e7287c3b4030f4174c6f14cf0f7636b8842db1f2abb88a0e0984d1b0f7ab7",
+    "bytes": 2594
+  },
+  "artifact": {
+    "sha256": "9f93542c86c2e51aa67966471367d8d3353afff6e471801ea86b34ea6c93e58b",
+    "bytes": 833413
+  }
+}

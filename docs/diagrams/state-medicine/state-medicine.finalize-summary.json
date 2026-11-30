@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\candidate.json",
+    "sha256": "421e7287c3b4030f4174c6f14cf0f7636b8842db1f2abb88a0e0984d1b0f7ab7",
+    "bytes": 2594
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\state-medicine.html",
+    "sha256": "9f93542c86c2e51aa67966471367d8d3353afff6e471801ea86b34ea6c93e58b",
+    "bytes": 833413
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\state-medicine.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\state-medicine.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-medicine\\state-medicine.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4269,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

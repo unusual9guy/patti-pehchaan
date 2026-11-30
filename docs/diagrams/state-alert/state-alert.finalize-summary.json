@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-alert\\candidate.json",
+    "sha256": "9a9633d8b5da7a72065408ba493e82e36d23c773ea062fb9d747f2c8db54a9a1",
+    "bytes": 2392
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-alert\\state-alert.html",
+    "sha256": "1845f21f221d613a6f21606b60472820ac34cc0d558c474f4f8463cb3f98b1df",
+    "bytes": 830738
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-alert\\state-alert.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-alert\\state-alert.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-alert\\state-alert.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4014,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

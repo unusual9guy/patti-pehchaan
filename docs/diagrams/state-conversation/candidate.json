@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Conversation Engine - per-phone state machine",
+    "output": "docs/diagrams/state-conversation/state-conversation.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["new", "onboarding", "capture", "confirm", "schedule"],
+  "states": [
+    { "id": "new", "type": "start", "label": "new", "sublabel": "first message", "tag": "SQL default" },
+    { "id": "onboarding", "type": "active", "label": "onboarding", "sublabel": "language, household, consent", "tag": "PRD" },
+    { "id": "capture", "type": "active", "label": "capture", "sublabel": "strip, box, Rx photos", "tag": "PRD" },
+    { "id": "confirm", "type": "waiting", "label": "confirm", "sublabel": "one-tap field check", "tag": "PRD" },
+    { "id": "schedule", "type": "waiting", "label": "schedule", "sublabel": "slots, food, duration", "tag": "PRD" },
+    { "id": "idle", "type": "neutral", "label": "idle", "sublabel": "no open flow", "tag": "inferred" },
+    { "id": "retake", "type": "decision", "label": "retake", "sublabel": "needs_retake_reason", "tag": "inferred" },
+    { "id": "ask", "type": "active", "label": "ask", "sublabel": "loose-piece question", "tag": "PRD" },
+    { "id": "help", "type": "neutral", "label": "help", "sublabel": "short menu", "tag": "PRD" },
+    { "id": "withdrawn", "type": "failure", "label": "consent withdrawn", "sublabel": "no more messages", "tag": "terminal" }
+  ],
+  "transitions": [
+    { "id": "new-onboarding", "from": "new", "to": "onboarding", "label": "Hi" },
+    { "id": "onboarding-capture", "from": "onboarding", "to": "capture", "label": "consented", "variant": "dashed" },
+    { "id": "capture-confirm", "from": "capture", "to": "confirm", "label": "extraction ok" },
+    { "id": "confirm-schedule", "from": "confirm", "to": "schedule", "label": "confirmed" },
+    { "id": "schedule-idle", "from": "schedule", "to": "idle", "label": "saved", "variant": "dashed" },
+    { "id": "capture-retake", "from": "capture", "to": "retake", "label": "blurry or cropped", "variant": "dashed" },
+    { "id": "retake-capture", "from": "retake", "to": "capture", "label": "new photo", "variant": "dashed" },
+    { "id": "idle-capture", "from": "idle", "to": "capture", "label": "photo received", "variant": "dashed" },
+    { "id": "idle-ask", "from": "idle", "to": "ask", "label": "loose-piece question" },
+    { "id": "ask-idle", "from": "ask", "to": "idle", "label": "answer sent", "variant": "dashed" },
+    { "id": "idle-help", "from": "idle", "to": "help", "label": "help" },
+    { "id": "capture-help", "from": "capture", "to": "help", "label": "help" },
+    { "id": "help-idle", "from": "help", "to": "idle", "label": "menu shown", "variant": "dashed" },
+    { "id": "idle-withdrawn", "from": "idle", "to": "withdrawn", "label": "STOP", "variant": "security" },
+    { "id": "ask-withdrawn", "from": "ask", "to": "withdrawn", "label": "STOP", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Facts (SQL / PRD)",
+      "items": [
+        "PRD: state machine per phone number with onboarding, capture, confirm, schedule, ask, help",
+        "SQL: conversations.state is free text, default 'new', no CHECK; phone is the primary key",
+        "SQL: consent_state pending, accepted, declined, withdrawn lives on patients; STOP maps to withdrawn"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Inferred (dashed)",
+      "items": [
+        "idle and retake are not named in the PRD",
+        "Exit events between flows and the return from help are not specified",
+        "STOP and help are drawn from a few states only; PRD says from any state"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Session window",
+      "items": [
+        "conversations.last_inbound_at tracks the 24-hour WhatsApp window",
+        "Inside 24h: free-form replies; outside: approved templates only",
+        "Window state is a send-time check, not a conversation state"
+      ]
+    }
+  ]
+}

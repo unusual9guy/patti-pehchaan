@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "234a7157-e554-41f8-b9df-973e8fd32582",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\architecture\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\architecture\\architecture.html",
+  "specification": {
+    "sha256": "48f1d17a1241b03ef3092454a091f130df7d9b0b3d7900ae9d5cb9b5533568bb",
+    "bytes": 6229
+  },
+  "artifact": {
+    "sha256": "c66311aeb324b19794c09f83aed7af8df478d165259a27a7bda063c7c5ae9c96",
+    "bytes": 856361
+  }
+}
