@@ -6,14 +6,7 @@ Pehchaan: a WhatsApp-first medicine keeper for Indian families (cut blister stri
 
 ## Rules (non-negotiable)
 
-1. **ALWAYS USE GRAPHIFY to search files or code functions. Never grep.** Query the knowledge graph at `graphify-out/graph.json`:
-   - `/graphify query "<question>"`
-   - `/graphify path "A" "B"`
-   - `/graphify explain "X"`
-
-   If the graph is missing or stale, rebuild it with `/graphify` first, then query. `graphify-out/` is gitignored and local-only.
-2. **ALWAYS use the `/delegation` skill to do all tasks unless explicitly told not to.** Opus orchestrates (plans, decides, reviews, talks to the user); Sonnet/Haiku workers do the work.
-3. **Use `/archify` for every diagram** (architecture, ER, sequence, state, data flow). Output goes to `docs/diagrams/`. Do not hand-write Mermaid/ASCII.
+1. **Use `/archify` for every diagram** (architecture, ER, sequence, state, data flow). Output goes to `docs/diagrams/`. Do not hand-write Mermaid/ASCII.
 
 ## Product invariants (from the PRD; never violate)
 
