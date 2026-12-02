@@ -1,0 +1,6 @@
+{
+  "is_medicine": true, "brand_name": null, "salts": [], "strength": null, "dosage_form": null,
+  "batch_number": null, "expiry_text": null, "mfg_text": null, "manufacturer": null, "mrp_inr": null,
+  "is_cut_piece": false, "h2_qr_present": false, "blurry": true, "glare": false, "cropped": false,
+  "confidences": { "brand_name": 0, "salts": 0, "strength": 0, "batch_number": 0, "expiry": 0, "manufacturer": 0 }
+}

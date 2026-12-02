@@ -12,6 +12,8 @@ __pycache__/
 *.pyc
 coverage/
 .DS_Store
+*.egg-info/
+.data/
 
 # Local tooling (never commit)
 .claude/
@@ -19,6 +21,5 @@ coverage/
 graphify-out/
 
 # PII: partner/lead contact sheet stays local
-docs/business/Pehchaan_leads.xlsx
 docs/business/
 CLAUDE.local.md
