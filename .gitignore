@@ -20,3 +20,5 @@ graphify-out/
 
 # PII: partner/lead contact sheet stays local
 docs/business/Pehchaan_leads.xlsx
+docs/business/
+CLAUDE.local.md

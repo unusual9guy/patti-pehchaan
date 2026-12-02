@@ -57,7 +57,7 @@ pnpm --filter @pp/shared exec vitest run test/alerts.test.ts   # single test fil
 - RLS is on for all tables. Policies use `SECURITY DEFINER` helpers `member_role` / `can_read` / `can_write` (`owner` and `co_caregiver` write; `viewer` reads). The API/worker use the service role and bypass RLS.
 - `conversations`, `inbound_messages`, `outbound_messages`: RLS on with no policies, i.e. service-role only.
 - `reference_images.embedding` is `vector(1408)` with an HNSW cosine index. `match_reference_images` is a kNN scoped to ONE household's active medicines (never cross-household). `match_catalogue` is fuzzy `pg_trgm` over the global `catalogue_entries`.
-- `core.sql` names `docs/diagrams/er.md` as the ER source of truth: change schema and ER diagram together.
+- `core.sql` names `docs/diagrams/erd/erd.html` as the ER source of truth: change schema and ER diagram together.
 
 ## Docs layout
 
