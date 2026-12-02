@@ -1,0 +1,4862 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-11-30T10:05:29.746Z",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+    "sha256": "fd4668921cdded39d2cf0b289f865f9e2baa3055fef6c52ab3613eecb3cafc26",
+    "bytes": 20760
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+    "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+    "bytes": 960032
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\vansh\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\patti-pehchaan",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "fd4668921cdded39d2cf0b289f865f9e2baa3055fef6c52ab3613eecb3cafc26",
+          "bytes": 20760
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 49,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                646
+              ],
+              "to": [
+                1125,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "segmentIndex": 0,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 60.2,
+              "threshold": 2,
+              "from": [
+                1149,
+                1078
+              ],
+              "to": [
+                1035,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                1438
+              ],
+              "to": [
+                1125,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "outbound_household",
+                "from": "outbound_messages",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "patients_household",
+                "from": "patients",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "consent_household",
+                "from": "consent_records",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "subscriptions_household",
+                "from": "subscriptions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "extractions_household",
+                "from": "extractions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_household",
+                "from": "medicines",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                914,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                914,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                717,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                717,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_medicine",
+                "from": "strips",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                902,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                914,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                914,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                748,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                759,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                759,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                890,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                759,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_medicine",
+                "from": "schedules",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                622
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_strip",
+                "from": "alerts",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 32,
+                "artifactIndex": 33
+              },
+              "point": [
+                902,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_medicine",
+                "from": "dose_events",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 25,
+                "artifactIndex": 26
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "conversations",
+              "owner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1433,
+              "scale": 0.6489881367759944,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 5.84089323098395,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1159,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\vansh\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\patti-pehchaan",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "e38e295d-010f-4099-9f71-045c3cc846f3",
+        "ok": true,
+        "command": "deliver",
+        "type": "erd",
+        "input": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+        "output": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "specification": {
+          "sha256": "fd4668921cdded39d2cf0b289f865f9e2baa3055fef6c52ab3613eecb3cafc26",
+          "bytes": 20760
+        },
+        "artifact": {
+          "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+          "bytes": 960032
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 49,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                646
+              ],
+              "to": [
+                1125,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "segmentIndex": 0,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 60.2,
+              "threshold": 2,
+              "from": [
+                1149,
+                1078
+              ],
+              "to": [
+                1035,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                1438
+              ],
+              "to": [
+                1125,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "outbound_household",
+                "from": "outbound_messages",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "patients_household",
+                "from": "patients",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "consent_household",
+                "from": "consent_records",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "subscriptions_household",
+                "from": "subscriptions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "extractions_household",
+                "from": "extractions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_household",
+                "from": "medicines",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                914,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                914,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                717,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                717,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_medicine",
+                "from": "strips",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                902,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                914,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                914,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                748,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                759,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                759,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                890,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                759,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_medicine",
+                "from": "schedules",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                622
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_strip",
+                "from": "alerts",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 32,
+                "artifactIndex": 33
+              },
+              "point": [
+                902,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_medicine",
+                "from": "dose_events",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 25,
+                "artifactIndex": 26
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "conversations",
+              "owner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1433,
+              "scale": 0.6489881367759944,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 5.84089323098395,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/unusual9guy/patti-pehchaan",
+          "revision": "a6ef8d122f5f3c1b3574bab7ab6b8d5cde05790d",
+          "references": 17,
+          "linkMode": "local-only"
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 291,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\vansh\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "artifact": {
+          "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+          "bytes": 960032
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": [
+              "[composition/label-route-clearance] standard label \"corrected\" on relationship id \"ident_corrected\" (\"identification_requests\" -> \"medicines\") is 0px from relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") segment 1 [1125, 646] -> [1125, 1228] with 14px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"corrected\" on relationship id \"ident_corrected\" (\"identification_requests\" -> \"medicines\") is 0px from relationship id \"ident_household\" (\"identification_requests\" -> \"households\") segment 0 [1149, 1078] -> [1035, 1078] with 60.2px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"corrected\" on relationship id \"ident_corrected\" (\"identification_requests\" -> \"medicines\") is 0px from relationship id \"alerts_dose\" (\"alerts\" -> \"dose_events\") segment 1 [1125, 1438] -> [1125, 646] with 14px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel."
+            ]
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"outbound_household\" (\"outbound_messages\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"patients_household\" (\"patients\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"consent_household\" (\"consent_records\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"subscriptions_household\" (\"subscriptions\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"refimg_household\" (\"reference_images\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"extractions_household\" (\"extractions\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"conversations_member\" (\"conversations\" -> \"members\") crosses relationship id \"alerts_household\" (\"alerts\" -> \"households\") at [378, 252]",
+              "[composition/proper-crossing] standard relationship id \"consent_patient\" (\"consent_records\" -> \"patients\") crosses relationship id \"refimg_household\" (\"reference_images\" -> \"households\") at [544, 1276]",
+              "[composition/proper-crossing] standard relationship id \"consent_patient\" (\"consent_records\" -> \"patients\") crosses relationship id \"alerts_household\" (\"alerts\" -> \"households\") at [544, 1276]",
+              "[composition/proper-crossing] standard relationship id \"medicines_household\" (\"medicines\" -> \"households\") crosses relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") at [759, 646]",
+              "[composition/proper-crossing] standard relationship id \"medicines_patient\" (\"medicines\" -> \"patients\") crosses relationship id \"strips_household\" (\"strips\" -> \"households\") at [717, 694]",
+              "[composition/proper-crossing] standard relationship id \"medicines_patient\" (\"medicines\" -> \"patients\") crosses relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") at [759, 694]",
+              "[composition/proper-crossing] standard relationship id \"medicines_catalogue\" (\"medicines\" -> \"catalogue_entries\") crosses relationship id \"schedules_author\" (\"schedules\" -> \"members\") at [914, 471]",
+              "[composition/proper-crossing] standard relationship id \"medicines_catalogue\" (\"medicines\" -> \"catalogue_entries\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [914, 439]",
+              "[composition/proper-crossing] standard relationship id \"medicines_creator\" (\"medicines\" -> \"members\") crosses relationship id \"strips_household\" (\"strips\" -> \"households\") at [717, 670]",
+              "[composition/proper-crossing] standard relationship id \"medicines_creator\" (\"medicines\" -> \"members\") crosses relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") at [759, 670]",
+              "[composition/proper-crossing] standard relationship id \"strips_household\" (\"strips\" -> \"households\") crosses relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") at [759, 1042]",
+              "[composition/proper-crossing] standard relationship id \"strips_household\" (\"strips\" -> \"households\") crosses relationship id \"schedules_author\" (\"schedules\" -> \"members\") at [717, 471]",
+              "[composition/proper-crossing] standard relationship id \"strips_household\" (\"strips\" -> \"households\") crosses relationship id \"ident_patient\" (\"identification_requests\" -> \"patients\") at [717, 880]",
+              "[composition/proper-crossing] standard relationship id \"strips_medicine\" (\"strips\" -> \"medicines\") crosses relationship id \"ident_patient\" (\"identification_requests\" -> \"patients\") at [902, 880]",
+              "[composition/proper-crossing] standard relationship id \"refimg_household\" (\"reference_images\" -> \"households\") crosses relationship id \"extractions_strip\" (\"extractions\" -> \"strips\") at [748, 1276]",
+              "[composition/proper-crossing] standard relationship id \"refimg_household\" (\"reference_images\" -> \"households\") crosses relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") at [759, 1276]",
+              "[composition/proper-crossing] standard relationship id \"refimg_strip\" (\"reference_images\" -> \"strips\") crosses relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") at [914, 1228]",
+              "[composition/proper-crossing] standard relationship id \"refimg_strip\" (\"reference_images\" -> \"strips\") crosses relationship id \"alerts_household\" (\"alerts\" -> \"households\") at [914, 1276]",
+              "[composition/proper-crossing] standard relationship id \"extractions_strip\" (\"extractions\" -> \"strips\") crosses relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") at [748, 1228]",
+              "[composition/proper-crossing] standard relationship id \"extractions_strip\" (\"extractions\" -> \"strips\") crosses relationship id \"alerts_household\" (\"alerts\" -> \"households\") at [748, 1276]",
+              "[composition/proper-crossing] standard relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") crosses relationship id \"schedules_author\" (\"schedules\" -> \"members\") at [759, 471]",
+              "[composition/proper-crossing] standard relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") crosses relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") at [759, 1228]",
+              "[composition/proper-crossing] standard relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [890, 439]",
+              "[composition/proper-crossing] standard relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") crosses relationship id \"ident_patient\" (\"identification_requests\" -> \"patients\") at [759, 880]",
+              "[composition/proper-crossing] standard relationship id \"extractions_catalogue\" (\"extractions\" -> \"catalogue_entries\") crosses relationship id \"alerts_household\" (\"alerts\" -> \"households\") at [759, 1276]",
+              "[composition/proper-crossing] standard relationship id \"schedules_medicine\" (\"schedules\" -> \"medicines\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [1035, 622]",
+              "[composition/proper-crossing] standard relationship id \"schedules_author\" (\"schedules\" -> \"members\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [1035, 471]",
+              "[composition/proper-crossing] standard relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [1125, 1078]",
+              "[composition/proper-crossing] standard relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") crosses relationship id \"ident_chosen\" (\"identification_requests\" -> \"medicines\") at [1125, 1066]",
+              "[composition/proper-crossing] standard relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") crosses relationship id \"ident_corrected\" (\"identification_requests\" -> \"medicines\") at [1125, 1090]",
+              "[composition/proper-crossing] standard relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") crosses relationship id \"alerts_medicine\" (\"alerts\" -> \"medicines\") at [1056, 1228]",
+              "[composition/proper-crossing] standard relationship id \"dose_patient\" (\"dose_events\" -> \"patients\") crosses relationship id \"alerts_strip\" (\"alerts\" -> \"strips\") at [902, 1228]",
+              "[composition/proper-crossing] standard relationship id \"dose_medicine\" (\"dose_events\" -> \"medicines\") crosses relationship id \"ident_household\" (\"identification_requests\" -> \"households\") at [1035, 646]",
+              "[composition/proper-crossing] standard relationship id \"ident_household\" (\"identification_requests\" -> \"households\") crosses relationship id \"alerts_medicine\" (\"alerts\" -> \"medicines\") at [1056, 1078]",
+              "[composition/proper-crossing] standard relationship id \"ident_household\" (\"identification_requests\" -> \"households\") crosses relationship id \"alerts_dose\" (\"alerts\" -> \"dose_events\") at [1125, 1078]",
+              "[composition/proper-crossing] standard relationship id \"ident_patient\" (\"identification_requests\" -> \"patients\") crosses relationship id \"alerts_medicine\" (\"alerts\" -> \"medicines\") at [1056, 880]",
+              "[composition/proper-crossing] standard relationship id \"ident_patient\" (\"identification_requests\" -> \"patients\") crosses relationship id \"alerts_dose\" (\"alerts\" -> \"dose_events\") at [1125, 880]",
+              "[composition/proper-crossing] standard relationship id \"ident_chosen\" (\"identification_requests\" -> \"medicines\") crosses relationship id \"alerts_dose\" (\"alerts\" -> \"dose_events\") at [1125, 1066]",
+              "[composition/proper-crossing] standard relationship id \"ident_corrected\" (\"identification_requests\" -> \"medicines\") crosses relationship id \"alerts_dose\" (\"alerts\" -> \"dose_events\") at [1125, 1090]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 49
+          },
+          "metrics": {
+            "properCrossings": 45,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 3,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 0,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 5.84089323098395,
+            "maxBends": 6,
+            "routesOverSuggestedBends": 10,
+            "maxStretch": 1.617,
+            "routesOverSuggestedStretch": 1,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 19,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "outbound_household",
+                  "from": "outbound_messages",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 3,
+                "stretch": 1.037
+              },
+              {
+                "relationship": {
+                  "id": "refimg_household",
+                  "from": "reference_images",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "bends": 3,
+                "stretch": 1.028
+              },
+              {
+                "relationship": {
+                  "id": "extractions_household",
+                  "from": "extractions",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 16,
+                  "artifactIndex": 17
+                },
+                "bends": 3,
+                "stretch": 1.024
+              },
+              {
+                "relationship": {
+                  "id": "extractions_catalogue",
+                  "from": "extractions",
+                  "to": "catalogue_entries",
+                  "label": "",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "bends": 4,
+                "stretch": 1.221,
+                "directCorridorBlockers": [
+                  {
+                    "id": "medicines",
+                    "label": "medicines",
+                    "box": [
+                      772,
+                      484,
+                      260,
+                      372
+                    ]
+                  },
+                  {
+                    "id": "strips",
+                    "label": "strips",
+                    "box": [
+                      772,
+                      904,
+                      260,
+                      276
+                    ]
+                  },
+                  {
+                    "id": "reference_images",
+                    "label": "reference_images",
+                    "box": [
+                      772,
+                      1300,
+                      260,
+                      252
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "schedules_household",
+                  "from": "schedules",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "bends": 4,
+                "stretch": 1.064
+              },
+              {
+                "relationship": {
+                  "id": "schedules_author",
+                  "from": "schedules",
+                  "to": "members",
+                  "label": "",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "dose_household",
+                  "from": "dose_events",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "bends": 6,
+                "stretch": 1.617
+              },
+              {
+                "relationship": {
+                  "id": "dose_patient",
+                  "from": "dose_events",
+                  "to": "patients",
+                  "label": "",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "bends": 3,
+                "stretch": 1.041
+              },
+              {
+                "relationship": {
+                  "id": "ident_household",
+                  "from": "identification_requests",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 26,
+                  "artifactIndex": 27
+                },
+                "bends": 3,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "alerts_household",
+                  "from": "alerts",
+                  "to": "households",
+                  "label": "",
+                  "collectionIndex": 30,
+                  "artifactIndex": 31
+                },
+                "bends": 3,
+                "stretch": 1.023
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "conversations"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 5.84089323098395,
+            "semanticTextCount": 410
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                646
+              ],
+              "to": [
+                1125,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "segmentIndex": 0,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 60.2,
+              "threshold": 2,
+              "from": [
+                1149,
+                1078
+              ],
+              "to": [
+                1035,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "corrected",
+              "labelRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 1074.4,
+                "y": 1070,
+                "width": 60.2,
+                "height": 14
+              },
+              "clearance": 0,
+              "intersectionLength": 14,
+              "threshold": 2,
+              "from": [
+                1125,
+                1438
+              ],
+              "to": [
+                1125,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "outbound_household",
+                "from": "outbound_messages",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "patients_household",
+                "from": "patients",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "consent_household",
+                "from": "consent_records",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "subscriptions_household",
+                "from": "subscriptions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "extractions_household",
+                "from": "extractions",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "conversations_member",
+                "from": "conversations",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                378,
+                252
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "consent_patient",
+                "from": "consent_records",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                544,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_household",
+                "from": "medicines",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_patient",
+                "from": "medicines",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                694
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                914,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_catalogue",
+                "from": "medicines",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                914,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                717,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "medicines_creator",
+                "from": "medicines",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                670
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                717,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_household",
+                "from": "strips",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                717,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "strips_medicine",
+                "from": "strips",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                902,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_household",
+                "from": "reference_images",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                914,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "refimg_strip",
+                "from": "reference_images",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                914,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                748,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_strip",
+                "from": "extractions",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                748,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                759,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                759,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                890,
+                439
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                759,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "extractions_catalogue",
+                "from": "extractions",
+                "to": "catalogue_entries",
+                "label": "",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "otherRelationship": {
+                "id": "alerts_household",
+                "from": "alerts",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 30,
+                "artifactIndex": 31
+              },
+              "point": [
+                759,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_medicine",
+                "from": "schedules",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                622
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "schedules_author",
+                "from": "schedules",
+                "to": "members",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                471
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_patient",
+                "from": "dose_events",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "otherRelationship": {
+                "id": "alerts_strip",
+                "from": "alerts",
+                "to": "strips",
+                "label": "",
+                "collectionIndex": 32,
+                "artifactIndex": 33
+              },
+              "point": [
+                902,
+                1228
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "dose_medicine",
+                "from": "dose_events",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 25,
+                "artifactIndex": 26
+              },
+              "otherRelationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "point": [
+                1035,
+                646
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_household",
+                "from": "identification_requests",
+                "to": "households",
+                "label": "",
+                "collectionIndex": 26,
+                "artifactIndex": 27
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1078
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_medicine",
+                "from": "alerts",
+                "to": "medicines",
+                "label": "",
+                "collectionIndex": 31,
+                "artifactIndex": 32
+              },
+              "point": [
+                1056,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_patient",
+                "from": "identification_requests",
+                "to": "patients",
+                "label": "",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                880
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_chosen",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "chosen",
+                "collectionIndex": 28,
+                "artifactIndex": 29
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1066
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ident_corrected",
+                "from": "identification_requests",
+                "to": "medicines",
+                "label": "corrected",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "otherRelationship": {
+                "id": "alerts_dose",
+                "from": "alerts",
+                "to": "dose_events",
+                "label": "",
+                "collectionIndex": 33,
+                "artifactIndex": 34
+              },
+              "point": [
+                1125,
+                1090
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "conversations",
+              "owner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1433,
+              "scale": 0.6489881367759944,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 5.84089323098395,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "e38e295d-010f-4099-9f71-045c3cc846f3"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 6019,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\vansh\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "e38e295d-010f-4099-9f71-045c3cc846f3",
+        "artifact": {
+          "path": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+          "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+          "bytes": 960032
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1795,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1879,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1245,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1795,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1879,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1245,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1795,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1861,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1225,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1879,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1245,
+              "diagramWidth": 1195,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1653,
+                "cardsPx": 0,
+                "viewBoxHeight": 1982
+              },
+              "viewBoxWidth": 1433,
+              "minimumProjectedNodeTextPx": 7.505233775296581,
+              "minimumProjectedNonEdgeTextPx": 7.505233775296581,
+              "minimumProjectedEdgeTextPx": 7.505233775296581,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "conversations"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "erd.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-30T10:05:37.794Z",
+  "durationMs": 8048,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  }
+}

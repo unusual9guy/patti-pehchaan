@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Subscription and Household Plan States",
+    "output": "docs/diagrams/state-subscription/state-subscription.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["plan_free", "created", "active", "plan_family"],
+  "states": [
+    { "id": "plan_free", "type": "start", "label": "plan = free", "sublabel": "1 patient, 3 medicines", "tag": "SQL + PRD" },
+    { "id": "created", "type": "waiting", "label": "created", "sublabel": "Razorpay link sent", "tag": "SQL status" },
+    { "id": "active", "type": "success", "label": "active", "sublabel": "payment captured", "tag": "SQL status" },
+    { "id": "plan_family", "type": "success", "label": "plan = family", "sublabel": "monthly or yearly", "tag": "SQL plan" },
+    { "id": "past_due", "type": "waiting", "label": "past_due", "sublabel": "retry + notify", "tag": "SQL status" },
+    { "id": "cancelled", "type": "failure", "label": "cancelled", "sublabel": "no further billing", "tag": "SQL status" }
+  ],
+  "transitions": [
+    { "id": "free-created", "from": "plan_free", "to": "created", "label": "tap link" },
+    { "id": "created-active", "from": "created", "to": "active", "label": "paid", "variant": "dashed" },
+    { "id": "active-family", "from": "active", "to": "plan_family", "label": "entitle", "variant": "dashed" },
+    { "id": "active-past-due", "from": "active", "to": "past_due", "label": "charge fails", "variant": "security" },
+    { "id": "past-due-active", "from": "past_due", "to": "active", "label": "retry ok", "variant": "dashed" },
+    { "id": "past-due-cancelled", "from": "past_due", "to": "cancelled", "label": "retries end", "variant": "dashed" },
+    { "id": "cancelled-free", "from": "cancelled", "to": "plan_free", "label": "downgrade", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "SQL facts",
+      "items": [
+        "subscriptions.status: created, active, past_due, cancelled",
+        "subscriptions.plan: family_monthly or family_yearly",
+        "households.plan: free or family, default free",
+        "Code prices: 149 INR per month, 1199 INR per year"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "PRD facts (solid edges)",
+      "items": [
+        "Story 99: upgrade via Razorpay link inside WhatsApp",
+        "Story 103: failed payment retries and notifies before downgrade",
+        "Story 101: downgrade keeps data and labels, pauses reminders beyond free limits",
+        "Free limits in code: 1 patient, 3 non-stopped medicines"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Inferred (dashed edges)",
+      "items": [
+        "Paid, entitle and retry ok: which event moves status and plan is not in SQL",
+        "Retries end: PRD says retry and notify, no count or window",
+        "Other cancel paths (user cancel, unpaid link expiry) are not specified"
+      ]
+    }
+  ]
+}

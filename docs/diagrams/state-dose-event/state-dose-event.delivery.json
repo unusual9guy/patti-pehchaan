@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a78e2f42-d6fb-4b32-82a2-cd0407cc5d15",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\state-dose-event\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\state-dose-event\\state-dose-event.html",
+  "specification": {
+    "sha256": "09cdc25cdf8879dd7e6a5b40084c48dedea8f5a7629f4b3772da2d3f5f1ecc8a",
+    "bytes": 2546
+  },
+  "artifact": {
+    "sha256": "cb72f4d56dcd662dbdb9f6df88e1d084e9553629ba128dc0e16acb27f496047a",
+    "bytes": 837347
+  }
+}

@@ -14,3 +14,12 @@ coverage/
 .DS_Store
 *.egg-info/
 .data/
+
+# Local tooling (never commit)
+.claude/
+.serena/
+graphify-out/
+
+# PII: partner/lead contact sheet stays local
+docs/business/
+CLAUDE.local.md

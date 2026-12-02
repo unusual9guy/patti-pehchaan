@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Medicine Status States",
+    "output": "docs/diagrams/state-medicine/state-medicine.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["draft", "active", "stopped", "photos_purged"],
+  "states": [
+    { "id": "draft", "type": "start", "label": "draft", "sublabel": "capture and confirm", "tag": "SQL status" },
+    { "id": "active", "type": "success", "label": "active", "sublabel": "in reminders", "tag": "SQL status" },
+    { "id": "stopped", "type": "neutral", "label": "stopped", "sublabel": "kept in history", "tag": "SQL status" },
+    { "id": "photos_purged", "type": "neutral", "label": "raw photos gone", "sublabel": "embeddings + thumbnail", "tag": "retention job" },
+    { "id": "discarded", "type": "failure", "label": "discarded", "sublabel": "draft removed", "tag": "inferred" }
+  ],
+  "transitions": [
+    { "id": "draft-active", "from": "draft", "to": "active", "label": "schedule saved" },
+    { "id": "active-stopped", "from": "active", "to": "stopped", "label": "stop" },
+    { "id": "stopped-purged", "from": "stopped", "to": "photos_purged", "label": "90 days" },
+    { "id": "stopped-active", "from": "stopped", "to": "active", "label": "restart", "variant": "dashed" },
+    { "id": "draft-discarded", "from": "draft", "to": "discarded", "label": "abandon", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "SQL facts",
+      "items": [
+        "medicines.status: draft, active, stopped; default draft",
+        "Columns confirmed_at and stopped_at exist",
+        "Identification matches only status active",
+        "Free-plan cap counts non-stopped medicines, so drafts count"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Strip expiry is derived, not a state",
+      "items": [
+        "Computed per strip from strips.expiry_month",
+        "normal: more than 30 days left",
+        "expiring: 30 days or fewer (7 days or fewer is the urgent band)",
+        "expired: past the last day of the printed month"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Inferred and PRD vs SQL gaps",
+      "items": [
+        "Dashed edges are inferred: restart and abandon are in neither SQL nor PRD (story 106 allows delete)",
+        "PRD entity list shows status as active or stopped; SQL also has draft",
+        "PRD retention says 90 days after a strip is stopped; only medicines have status, strips do not",
+        "Raw photos gone is a retention-job outcome, not a stored status; opt-in keep skips it"
+      ]
+    }
+  ]
+}

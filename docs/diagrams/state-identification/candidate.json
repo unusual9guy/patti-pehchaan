@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Identification request - decision and caregiver feedback",
+    "output": "docs/diagrams/state-identification/state-identification.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["request", "scored", "answer", "correct"],
+  "states": [
+    { "id": "request", "type": "start", "label": "request", "sublabel": "loose-piece photo", "tag": "row created" },
+    { "id": "scored", "type": "decision", "label": "scored", "sublabel": "top_score, margin", "tag": "thresholds" },
+    { "id": "answer", "type": "active", "label": "decision: answer", "sublabel": "feedback null", "tag": "SQL" },
+    { "id": "correct", "type": "success", "label": "feedback: correct", "sublabel": "caregiver_feedback", "tag": "SQL" },
+    { "id": "ask_chemist", "type": "waiting", "label": "decision: ask_chemist", "sublabel": "ask your chemist", "tag": "SQL" },
+    { "id": "not_in_cabinet", "type": "neutral", "label": "decision: not_in_cabinet", "sublabel": "not one of your medicines", "tag": "SQL" },
+    { "id": "wrong", "type": "failure", "label": "feedback: wrong", "sublabel": "caregiver_feedback", "tag": "SQL" },
+    { "id": "corrected", "type": "success", "label": "corrected", "sublabel": "corrected_medicine_id", "tag": "SQL" }
+  ],
+  "transitions": [
+    { "id": "request-scored", "from": "request", "to": "scored", "label": "rank candidates", "variant": "dashed", "note": "Inferred: candidates jsonb stores knn, rerank and final scores." },
+    { "id": "scored-answer", "from": "scored", "to": "answer", "label": "top>=0.85, margin>=0.15", "variant": "emphasis" },
+    { "id": "scored-not", "from": "scored", "to": "not_in_cabinet", "label": "top<0.5" },
+    { "id": "scored-ask", "from": "scored", "to": "ask_chemist", "label": "otherwise" },
+    { "id": "answer-correct", "from": "answer", "to": "correct", "label": "correct" },
+    { "id": "answer-wrong", "from": "answer", "to": "wrong", "label": "wrong", "variant": "security" },
+    { "id": "wrong-corrected", "from": "wrong", "to": "corrected", "label": "picks right medicine", "variant": "dashed", "note": "PRD says the caregiver picks the right medicine; SQL stores it in corrected_medicine_id." }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Facts (SQL / PRD)",
+      "items": [
+        "decision CHECK: answer, ask_chemist, not_in_cabinet",
+        "caregiver_feedback CHECK: correct, wrong (nullable); corrected_medicine_id; top_score, margin",
+        "PRD thresholds: answer if top>=0.85 and margin>=0.15; not_in_cabinet if top<0.5; else ask_chemist; stored as config"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Inferred (dashed)",
+      "items": [
+        "The scored step is a modelling aid, not a stored status",
+        "SQL does not restrict feedback to answer rows; the PRD only discusses feedback on answers",
+        "Whether wrong forces corrected_medicine_id is not enforced"
+      ]
+    }
+  ]
+}

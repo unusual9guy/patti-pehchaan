@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pehchaan dose reminder loop",
+    "output": "docs/diagrams/flow-reminder/flow-reminder.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "sched", "label": "Scheduler" },
+    { "id": "msg", "label": "WhatsApp send" },
+    { "id": "pt", "label": "Patient" },
+    { "id": "cg", "label": "Caregiver" }
+  ],
+  "nodes": [
+    { "id": "expand", "lane": "sched", "col": 0, "type": "backend", "label": "Expand schedules", "sublabel": "slots to dose events" },
+    { "id": "due", "lane": "sched", "col": 1, "type": "messagebus", "label": "Dose time", "sublabel": "slot time reached" },
+    { "id": "qh", "lane": "sched", "col": 2, "type": "security", "label": "Quiet hours / nudge cap?", "sublabel": "caregiver-set limits" },
+    { "id": "held", "lane": "sched", "col": 3, "type": "database", "label": "Hold nudge", "sublabel": "no message sent" },
+    { "id": "win", "lane": "msg", "col": 2, "type": "security", "label": "24h session open?", "sublabel": "WhatsApp rule" },
+    { "id": "free", "lane": "msg", "col": 3, "yOffset": -45, "type": "backend", "label": "Free-form message", "sublabel": "inside window" },
+    { "id": "tmpl", "lane": "msg", "col": 3, "yOffset": 45, "type": "backend", "label": "Approved template", "sublabel": "outside window" },
+    { "id": "send", "lane": "msg", "col": 4, "type": "messagebus", "label": "Send reminder", "sublabel": "+ strip photo + voice note" },
+    { "id": "reply", "lane": "pt", "col": 4, "type": "external", "label": "Patient replies", "sublabel": "within response window" },
+    { "id": "later", "lane": "pt", "col": 5, "yOffset": -90, "type": "frontend", "label": "Later", "sublabel": "snooze 30 min" },
+    { "id": "taken", "lane": "pt", "col": 5, "type": "frontend", "label": "Thumbs-up / Taken", "sublabel": "dose event: taken" },
+    { "id": "skip", "lane": "pt", "col": 5, "yOffset": 90, "type": "frontend", "label": "Skip + reason", "sublabel": "dose event: skipped" },
+    { "id": "missed", "lane": "cg", "col": 4, "type": "security", "label": "Missed", "sublabel": "dose event: missed" },
+    { "id": "notify", "lane": "cg", "col": 5, "type": "external", "label": "Caregiver notified", "sublabel": "unconfirmed dose alert" }
+  ],
+  "edges": [
+    { "id": "e-expand-due", "from": "expand", "to": "due", "variant": "default" },
+    { "id": "e-due-qh", "from": "due", "to": "qh", "variant": "default" },
+    { "id": "e-qh-held", "from": "qh", "to": "held", "label": "yes", "variant": "dashed" },
+    { "id": "e-qh-win", "from": "qh", "to": "win", "label": "no", "variant": "emphasis" },
+    { "id": "e-win-free", "from": "win", "to": "free", "label": "yes", "variant": "default" },
+    { "id": "e-win-tmpl", "from": "win", "to": "tmpl", "label": "no", "variant": "default" },
+    { "id": "e-free-send", "from": "free", "to": "send", "variant": "default" },
+    { "id": "e-tmpl-send", "from": "tmpl", "to": "send", "variant": "default" },
+    { "id": "e-send-reply", "from": "send", "to": "reply", "variant": "emphasis" },
+    { "id": "e-reply-taken", "from": "reply", "to": "taken", "label": "Taken", "variant": "emphasis" },
+    { "id": "e-reply-later", "from": "reply", "to": "later", "label": "Later", "variant": "default" },
+    { "id": "e-later-send", "from": "later", "to": "send", "label": "re-send after 30 min", "variant": "dashed", "role": "return" },
+    { "id": "e-reply-skip", "from": "reply", "to": "skip", "label": "Skip", "variant": "default" },
+    { "id": "e-reply-missed", "from": "reply", "to": "missed", "label": "no reply", "variant": "security" },
+    { "id": "e-missed-notify", "from": "missed", "to": "notify", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Delivery rules",
+      "items": [
+        "Free-form messages only inside the 24-hour session window",
+        "Outside it, a pre-approved utility template is used",
+        "Voice notes are a Family-plan feature in the shared entitlements"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Escalation",
+      "items": [
+        "No reply within the window marks the dose missed",
+        "The caregiver is notified so they can call"
+      ]
+    }
+  ]
+}

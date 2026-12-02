@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-consent\\candidate.json",
+    "sha256": "74ae8628ca9b310d63e17e7381fc4a180cfd78abddaf1157ba7c9a04516e8399",
+    "bytes": 2319
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-consent\\state-consent.html",
+    "sha256": "48cf4ffec135d77efa911d1bae4ab7732cc68f745b58a8fc6c5490158699dd2c",
+    "bytes": 831096
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-consent\\state-consent.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-consent\\state-consent.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-consent\\state-consent.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3943,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

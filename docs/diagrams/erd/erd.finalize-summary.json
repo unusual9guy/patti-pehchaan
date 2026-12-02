@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+    "sha256": "fd4668921cdded39d2cf0b289f865f9e2baa3055fef6c52ab3613eecb3cafc26",
+    "bytes": 20760
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+    "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+    "bytes": 960032
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8048,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 10,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "outbound_household",
+            "from": "outbound_messages",
+            "to": "households",
+            "label": "",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 3,
+          "stretch": 1.037
+        },
+        {
+          "relationship": {
+            "id": "refimg_household",
+            "from": "reference_images",
+            "to": "households",
+            "label": "",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.028
+        },
+        {
+          "relationship": {
+            "id": "extractions_household",
+            "from": "extractions",
+            "to": "households",
+            "label": "",
+            "collectionIndex": 16,
+            "artifactIndex": 17
+          },
+          "bends": 3,
+          "stretch": 1.024
+        },
+        {
+          "relationship": {
+            "id": "extractions_catalogue",
+            "from": "extractions",
+            "to": "catalogue_entries",
+            "label": "",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "bends": 4,
+          "stretch": 1.221,
+          "directCorridorBlockers": [
+            {
+              "id": "medicines",
+              "label": "medicines",
+              "box": [
+                772,
+                484,
+                260,
+                372
+              ]
+            },
+            {
+              "id": "strips",
+              "label": "strips",
+              "box": [
+                772,
+                904,
+                260,
+                276
+              ]
+            },
+            {
+              "id": "reference_images",
+              "label": "reference_images",
+              "box": [
+                772,
+                1300,
+                260,
+                252
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "schedules_household",
+            "from": "schedules",
+            "to": "households",
+            "label": "",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "bends": 4,
+          "stretch": 1.064
+        },
+        {
+          "relationship": {
+            "id": "schedules_author",
+            "from": "schedules",
+            "to": "members",
+            "label": "",
+            "collectionIndex": 21,
+            "artifactIndex": 22
+          },
+          "bends": 4,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "dose_household",
+            "from": "dose_events",
+            "to": "households",
+            "label": "",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "bends": 6,
+          "stretch": 1.617
+        },
+        {
+          "relationship": {
+            "id": "dose_patient",
+            "from": "dose_events",
+            "to": "patients",
+            "label": "",
+            "collectionIndex": 23,
+            "artifactIndex": 24
+          },
+          "bends": 3,
+          "stretch": 1.041
+        }
+      ],
+      "truncated": true
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

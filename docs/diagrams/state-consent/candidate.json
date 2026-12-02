@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Patient Consent States",
+    "output": "docs/diagrams/state-consent/state-consent.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["pending", "accepted", "withdrawn"],
+  "states": [
+    { "id": "pending", "type": "start", "label": "pending", "sublabel": "consent asked", "tag": "SQL default" },
+    { "id": "accepted", "type": "success", "label": "accepted", "sublabel": "reminders allowed", "tag": "SQL state" },
+    { "id": "withdrawn", "type": "failure", "label": "withdrawn", "sublabel": "no messages", "tag": "SQL state" },
+    { "id": "declined", "type": "neutral", "label": "declined", "sublabel": "no messages", "tag": "SQL state" }
+  ],
+  "transitions": [
+    { "id": "pending-accepted", "from": "pending", "to": "accepted", "label": "accept" },
+    { "id": "accepted-withdrawn", "from": "accepted", "to": "withdrawn", "label": "STOP", "variant": "security" },
+    { "id": "pending-declined", "from": "pending", "to": "declined", "label": "decline", "variant": "security" },
+    { "id": "declined-pending", "from": "declined", "to": "pending", "label": "re-ask", "variant": "dashed" },
+    { "id": "withdrawn-pending", "from": "withdrawn", "to": "pending", "label": "re-ask", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "SQL facts",
+      "items": [
+        "patients.consent_state: pending, accepted, declined, withdrawn; default pending",
+        "consent_records keeps version, accepted_at, withdrawn_at and channel (whatsapp or dashboard)",
+        "patients.phone may be null: no WhatsApp, labels and dashboard only"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "PRD facts (solid edges)",
+      "items": [
+        "Story 5: one accept button in the patient's language",
+        "Story 6: decline, caregiver still manages the cabinet, no messages to patient",
+        "Story 108: reply STOP ends messages immediately",
+        "Story 110: consent and processing record per patient"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Inferred (dashed edges)",
+      "items": [
+        "Re-consent after declined or withdrawn is not defined in SQL or PRD",
+        "Whether each change writes a new consent_records row is not in SQL"
+      ]
+    }
+  ]
+}

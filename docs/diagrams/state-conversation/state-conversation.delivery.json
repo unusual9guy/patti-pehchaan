@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c203dd3c-2f12-4948-ae06-1eba50485d12",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\state-conversation\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\state-conversation\\state-conversation.html",
+  "specification": {
+    "sha256": "a2ebdda6ab16136f573f50fd991eaf23b2bf819910dff269b3627600e07df7b6",
+    "bytes": 4019
+  },
+  "artifact": {
+    "sha256": "a6948b6b216489efad46709a14971bc7dfe4017c89d564d69eeaf3bd5dc38504",
+    "bytes": 851478
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Alert States",
+    "output": "docs/diagrams/state-alert/state-alert.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["trigger", "open", "sent", "resolved"],
+  "states": [
+    { "id": "trigger", "type": "start", "label": "Trigger fires", "sublabel": "no row yet", "tag": "PRD + code" },
+    { "id": "open", "type": "active", "label": "open", "sublabel": "row inserted", "tag": "SQL state" },
+    { "id": "sent", "type": "waiting", "label": "sent", "sublabel": "sent_at set", "tag": "SQL state" },
+    { "id": "resolved", "type": "success", "label": "resolved", "sublabel": "caregiver acted", "tag": "SQL state" }
+  ],
+  "transitions": [
+    { "id": "trigger-open", "from": "trigger", "to": "open", "label": "insert" },
+    { "id": "open-sent", "from": "open", "to": "sent", "label": "notify", "variant": "dashed" },
+    { "id": "sent-resolved", "from": "sent", "to": "resolved", "label": "act" },
+    { "id": "open-resolved", "from": "open", "to": "resolved", "label": "cleared", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alert types (SQL check)",
+      "items": [
+        "expiry_30, expiry_7, expired, refill, unconfirmed_dose, duplicate_salt",
+        "Type is a column, not a state: all types share open, sent, resolved",
+        "dedupe_key is unique, e.g. expiry_30:strip_id, so a repeat scan cannot duplicate"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Triggers and resolution",
+      "items": [
+        "Daily expiry scan: usable through the last day of MM/YYYY; 30 days, 7 days, then expired",
+        "Refill: 5 or fewer days of stock (REFILL_THRESHOLD_DAYS = 5)",
+        "Unconfirmed dose: no confirmation in the window (PRD story 53); duplicate salt: checked on save",
+        "Act: caregiver taps Replace, Order or Got it, or forwards a new strip photo to mark a refill bought (PRD story 69)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Inferred (dashed edges)",
+      "items": [
+        "Only the state set and sent_at are in SQL; transitions are read from columns and PRD",
+        "Notify: channel (WhatsApp or digest) is not specified",
+        "Cleared: e.g. medicine stopped before the alert is sent",
+        "No reopen edge: a later expiry stage is a new row with its own dedupe_key"
+      ]
+    }
+  ]
+}

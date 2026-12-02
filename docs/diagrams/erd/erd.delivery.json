@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e38e295d-010f-4099-9f71-045c3cc846f3",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\erd\\erd.html",
+  "specification": {
+    "sha256": "fd4668921cdded39d2cf0b289f865f9e2baa3055fef6c52ab3613eecb3cafc26",
+    "bytes": 20760
+  },
+  "artifact": {
+    "sha256": "b65621f3d3ad4f6cd1adcb51c4eb5a7ba6f0ccd65e547484299bbca3b27829bb",
+    "bytes": 960032
+  }
+}

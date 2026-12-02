@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-subscription\\candidate.json",
+    "sha256": "bc7a7317bb46aa6a5c49eb1789e81f419b42d891f328ff40f2ca8be96f5f8ff3",
+    "bytes": 2931
+  },
+  "artifact": {
+    "path": "D:\\patti-pehchaan\\docs\\diagrams\\state-subscription\\state-subscription.html",
+    "sha256": "27a32eb068ab8a01918ac7d7b4785ec749f6a5558de1a2770d512f7984b2fbac",
+    "bytes": 836762
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-subscription\\state-subscription.finalize.json",
+    "summaryReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-subscription\\state-subscription.finalize-summary.json",
+    "browserCheckReceipt": "D:\\patti-pehchaan\\docs\\diagrams\\state-subscription\\state-subscription.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-30T10:03:36.139Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.2. A previous check at 2026-11-30T10:03:36.139Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4853,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

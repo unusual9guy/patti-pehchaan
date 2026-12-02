@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pehchaan onboarding: Hi to first patient",
+    "output": "docs/diagrams/flow-onboarding/flow-onboarding.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "cg", "label": "Caregiver (WhatsApp)" },
+    { "id": "sys", "label": "Pehchaan" },
+    { "id": "pt", "label": "Patient (WhatsApp)" },
+    { "id": "grow", "label": "Household growth" }
+  ],
+  "nodes": [
+    { "id": "hi", "lane": "cg", "col": 0, "type": "external", "label": "Sends Hi", "sublabel": "to Pehchaan number" },
+    { "id": "lang", "lane": "sys", "col": 0, "type": "backend", "label": "Ask language", "sublabel": "en / hi / bn" },
+    { "id": "hh", "lane": "sys", "col": 1, "type": "backend", "label": "Create household", "sublabel": "e.g. Ma's cabinet" },
+    { "id": "addpat", "lane": "cg", "col": 2, "type": "frontend", "label": "Add patient", "sublabel": "name, language, WhatsApp no." },
+    { "id": "wa", "lane": "sys", "col": 2, "type": "security", "label": "Patient on WhatsApp?", "sublabel": "number is optional" },
+    { "id": "nowa", "lane": "cg", "col": 3, "type": "database", "label": "Labels + dashboard only", "sublabel": "no reminders" },
+    { "id": "consent", "lane": "pt", "col": 2, "type": "frontend", "label": "Consent message", "sublabel": "one Accept button" },
+    { "id": "accepted", "lane": "pt", "col": 3, "yOffset": -45, "type": "backend", "label": "Accepted", "sublabel": "reminders on" },
+    { "id": "declined", "lane": "pt", "col": 3, "yOffset": 45, "type": "security", "label": "Declined", "sublabel": "caregiver manages, no patient msgs" },
+    { "id": "stop", "lane": "sys", "col": 3, "type": "security", "label": "STOP withdraws consent", "sublabel": "patient messages end" },
+    { "id": "more", "lane": "pt", "col": 4, "type": "security", "label": "Add another person?", "sublabel": "plan limit check" },
+    { "id": "second", "lane": "sys", "col": 4, "type": "backend", "label": "Add 2nd patient", "sublabel": "same consent flow" },
+    { "id": "upgrade", "lane": "grow", "col": 4, "type": "external", "label": "Upgrade prompt", "sublabel": "free = 1 patient" },
+    { "id": "invite", "lane": "pt", "col": 5, "type": "frontend", "label": "Invite co-caregiver", "sublabel": "or viewer" }
+  ],
+  "edges": [
+    { "id": "e-hi-lang", "from": "hi", "to": "lang", "variant": "default" },
+    { "id": "e-lang-hh", "from": "lang", "to": "hh", "label": "language set", "variant": "default" },
+    { "id": "e-hh-add", "from": "hh", "to": "addpat", "variant": "default" },
+    { "id": "e-add-wa", "from": "addpat", "to": "wa", "variant": "default" },
+    { "id": "e-wa-nowa", "from": "wa", "to": "nowa", "label": "no", "variant": "dashed" },
+    { "id": "e-wa-consent", "from": "wa", "to": "consent", "label": "yes", "variant": "emphasis" },
+    { "id": "e-consent-acc", "from": "consent", "to": "accepted", "label": "taps Accept", "variant": "emphasis" },
+    { "id": "e-consent-dec", "from": "consent", "to": "declined", "label": "declines", "variant": "security" },
+    { "id": "e-acc-stop", "from": "accepted", "to": "stop", "label": "STOP any time", "variant": "security" },
+    { "id": "e-acc-more", "from": "accepted", "to": "more", "variant": "default" },
+    { "id": "e-dec-more", "from": "declined", "to": "more", "variant": "dashed" },
+    { "id": "e-more-second", "from": "more", "to": "second", "label": "plan allows", "variant": "default" },
+    { "id": "e-more-upgrade", "from": "more", "to": "upgrade", "label": "limit reached", "variant": "security" },
+    { "id": "e-more-invite", "from": "more", "to": "invite", "label": "invite", "variant": "default" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Consent paths",
+      "items": [
+        "Accepted: reminders and answers go to the patient",
+        "Declined: caregiver still manages the cabinet; nothing is sent to the patient",
+        "No WhatsApp number: labels and dashboard only"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Any time",
+      "items": [
+        "Patient replies STOP to withdraw consent",
+        "Anyone types help for a short menu",
+        "Free plan: 1 patient; Family plan: 2 patients"
+      ]
+    }
+  ]
+}

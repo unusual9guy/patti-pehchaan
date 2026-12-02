@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "48c19063-45fb-4b46-8a52-76e7009dd889",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\candidate.json",
+  "output": "D:\\patti-pehchaan\\docs\\diagrams\\sequence-identify-piece\\sequence-identify-piece.html",
+  "specification": {
+    "sha256": "db4ee00cd1a5e3960a4ed6f8ed8a9006063dae0bfe34926760471342012f0fe1",
+    "bytes": 4594
+  },
+  "artifact": {
+    "sha256": "ca98e111ea9b21b47e632533949b1071faf56f1184ff4539129bef9a1d8e24d6",
+    "bytes": 843764
+  }
+}

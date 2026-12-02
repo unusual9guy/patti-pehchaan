@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-WhatsApp medicine keeper for Indian families. Read `docs/diagrams/README.md` before changing behaviour.
+WhatsApp medicine keeper for Indian families. Master spec: `docs/prd/PRD_Pehchaan.md`. Read `docs/diagrams/README.md` before changing behaviour.
 
 ## Rules
 - Never guess a medicine. Identifier answers only at top ≥ 0.85 and margin ≥ 0.15 (`packages/shared/config/identifier.json`); otherwise ask-chemist or not-in-cabinet.
@@ -11,6 +11,7 @@ WhatsApp medicine keeper for Indian families. Read `docs/diagrams/README.md` bef
 - Catalogue data comes from NPPA and Jan Aushadhi only.
 - Store only the last 4 digits of a phone in logs. Photos go to private R2 under `households/<id>/`.
 - Never commit secrets. `.env.example` lists every key.
+- New diagrams use `/archify`, output to `docs/diagrams/`. `docs/business` is local-only PII (gitignored): do not read or commit.
 
 ## Change together
 - Migration ↔ `docs/diagrams/er-diagram.md` (`pnpm er:check`).

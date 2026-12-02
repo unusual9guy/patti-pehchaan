@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pehchaan capture to label",
+    "output": "docs/diagrams/flow-capture-to-label/flow-capture-to-label.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "ml", "label": "Extraction service" },
+    { "id": "cg", "label": "Caregiver (WhatsApp)" },
+    { "id": "sys", "label": "Cabinet + labels" },
+    { "id": "safe", "label": "Safety" }
+  ],
+  "nodes": [
+    { "id": "fwd", "lane": "cg", "col": 0, "type": "external", "label": "Forward photo", "sublabel": "strip, box or prescription" },
+    { "id": "ext", "lane": "ml", "col": 0, "type": "backend", "label": "Extract fields", "sublabel": "Gemini JSON + H2 QR decode" },
+    { "id": "cat", "lane": "ml", "col": 1, "type": "backend", "label": "Catalogue match", "sublabel": "brand / salt lookup" },
+    { "id": "gate", "lane": "ml", "col": 2, "type": "security", "label": "Quality gate", "sublabel": "needs_retake_reason?" },
+    { "id": "retake", "lane": "cg", "col": 2, "type": "frontend", "label": "Ask for retake", "sublabel": "blur, glare, cropped, already cut" },
+    { "id": "confirm", "lane": "cg", "col": 3, "type": "frontend", "label": "One-tap confirm", "sublabel": "correct a field by reply" },
+    { "id": "sched", "lane": "cg", "col": 4, "type": "frontend", "label": "Set schedule", "sublabel": "human-entered, never model" },
+    { "id": "plan", "lane": "cg", "col": 5, "type": "security", "label": "Plan limit check", "sublabel": "free = 3 medicines" },
+    { "id": "upgrade", "lane": "ml", "col": 5, "type": "external", "label": "Upgrade prompt", "sublabel": "limit reached" },
+    { "id": "save", "lane": "sys", "col": 5, "type": "database", "label": "Save to cabinet", "sublabel": "+ reference images" },
+    { "id": "dup", "lane": "sys", "col": 4, "type": "security", "label": "Duplicate salt?", "sublabel": "same salt in cabinet" },
+    { "id": "warn", "lane": "safe", "col": 4, "type": "security", "label": "Duplicate-salt warning", "sublabel": "check with doctor" },
+    { "id": "label", "lane": "sys", "col": 3, "type": "backend", "label": "Render label PDF", "sublabel": "A4, language, count, QR" },
+    { "id": "send", "lane": "sys", "col": 2, "type": "messagebus", "label": "Send as document", "sublabel": "WhatsApp PDF" }
+  ],
+  "edges": [
+    { "id": "e-fwd-ext", "from": "fwd", "to": "ext", "label": "photo", "variant": "default" },
+    { "id": "e-ext-cat", "from": "ext", "to": "cat", "variant": "default" },
+    { "id": "e-cat-gate", "from": "cat", "to": "gate", "variant": "default" },
+    { "id": "e-gate-retake", "from": "gate", "to": "retake", "label": "poor", "variant": "security" },
+    { "id": "e-retake-fwd", "from": "retake", "to": "fwd", "label": "new photo", "variant": "dashed", "role": "return" },
+    { "id": "e-gate-confirm", "from": "gate", "to": "confirm", "label": "ok", "variant": "emphasis" },
+    { "id": "e-confirm-sched", "from": "confirm", "to": "sched", "variant": "default" },
+    { "id": "e-sched-plan", "from": "sched", "to": "plan", "variant": "default" },
+    { "id": "e-plan-upgrade", "from": "plan", "to": "upgrade", "label": "at limit", "variant": "security" },
+    { "id": "e-plan-save", "from": "plan", "to": "save", "label": "within limit", "variant": "emphasis" },
+    { "id": "e-save-dup", "from": "save", "to": "dup", "variant": "default" },
+    { "id": "e-dup-warn", "from": "dup", "to": "warn", "label": "yes", "variant": "security" },
+    { "id": "e-dup-label", "from": "dup", "to": "label", "label": "no", "variant": "default" },
+    { "id": "e-warn-label", "from": "warn", "to": "label", "label": "continue", "variant": "dashed" },
+    { "id": "e-label-send", "from": "label", "to": "send", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Provenance rule",
+      "items": [
+        "Models read the label; the schedule is entered by a person",
+        "Every field is confirmed in one tap before it enters the cabinet"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Reading order",
+      "items": [
+        "Top half runs left to right; the save-to-send row runs right to left"
+      ]
+    }
+  ]
+}

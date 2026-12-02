@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Pehchaan core schema (Supabase Postgres)",
+    "locale": "en",
+    "output": "docs/diagrams/erd/erd.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/unusual9guy/patti-pehchaan.git",
+      "link_mode": "local-only",
+      "revision": "a6ef8d122f5f3c1b3574bab7ab6b8d5cde05790d"
+    }
+  },
+  "layout": { "mode": "grid", "gapX": 110, "gapY": 48, "entityW": 260, "rowH": 24 },
+  "entities": [
+    {
+      "id": "conversations", "label": "conversations", "tag": "messaging", "row": 0, "col": 0,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 218, "end_line": 227 }],
+      "attributes": [
+        { "name": "phone", "type": "text", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "member_id", "type": "uuid", "key": "fk", "references": "members.id" },
+        { "name": "state", "type": "text" },
+        { "name": "context", "type": "jsonb" },
+        { "name": "language", "type": "text" },
+        { "name": "last_inbound_at", "type": "timestamptz" },
+        { "name": "updated_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "inbound_messages", "label": "inbound_messages", "tag": "messaging", "row": 1, "col": 0,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 229, "end_line": 234 }],
+      "attributes": [
+        { "name": "wa_message_id", "type": "text", "key": "pk" },
+        { "name": "phone", "type": "text" },
+        { "name": "type", "type": "text" },
+        { "name": "received_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "outbound_messages", "label": "outbound_messages", "tag": "messaging", "row": 2, "col": 0,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 236, "end_line": 247 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "to_phone", "type": "text" },
+        { "name": "kind", "type": "text" },
+        { "name": "template_name", "type": "text" },
+        { "name": "payload", "type": "jsonb" },
+        { "name": "wa_message_id", "type": "text" },
+        { "name": "status", "type": "text" },
+        { "name": "error", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "households", "label": "households", "tag": "tenancy", "row": 0, "col": 1,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 9, "end_line": 14 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "name", "type": "text" },
+        { "name": "plan", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "members", "label": "members", "tag": "tenancy", "row": 1, "col": 1,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 16, "end_line": 28 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": ["fk", "uk"], "references": "households.id" },
+        { "name": "user_id", "type": "uuid" },
+        { "name": "phone", "type": "text", "key": "uk" },
+        { "name": "display_name", "type": "text" },
+        { "name": "role", "type": "text" },
+        { "name": "language", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "patients", "label": "patients", "tag": "tenancy", "row": 2, "col": 1,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 30, "end_line": 43 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "name", "type": "text" },
+        { "name": "phone", "type": "text" },
+        { "name": "language", "type": "text" },
+        { "name": "timezone", "type": "text" },
+        { "name": "meal_times", "type": "jsonb" },
+        { "name": "slot_times", "type": "jsonb" },
+        { "name": "quiet_hours", "type": "jsonb" },
+        { "name": "consent_state", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "consent_records", "label": "consent_records", "tag": "tenancy", "row": 3, "col": 1,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 195, "end_line": 204 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "patient_id", "type": "uuid", "key": "fk", "references": "patients.id" },
+        { "name": "version", "type": "text" },
+        { "name": "accepted_at", "type": "timestamptz" },
+        { "name": "withdrawn_at", "type": "timestamptz" },
+        { "name": "channel", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "subscriptions", "label": "subscriptions", "tag": "tenancy", "row": 4, "col": 1,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 206, "end_line": 214 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "plan", "type": "text" },
+        { "name": "razorpay_subscription_id", "type": "text", "key": "uk" },
+        { "name": "status", "type": "text" },
+        { "name": "current_period_end", "type": "timestamptz" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "catalogue_entries", "label": "catalogue_entries", "tag": "cabinet", "row": 0, "col": 2,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 46, "end_line": 64 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "brand", "type": "text" },
+        { "name": "generic_name", "type": "text" },
+        { "name": "salts", "type": "text[]" },
+        { "name": "strength", "type": "text" },
+        { "name": "form", "type": "text" },
+        { "name": "manufacturer", "type": "text" },
+        { "name": "aliases", "type": "text[]" },
+        { "name": "mrp_inr", "type": "numeric(10,2)" },
+        { "name": "pack_size", "type": "text" },
+        { "name": "source", "type": "text", "key": "uk" },
+        { "name": "source_ref", "type": "text", "key": "uk" },
+        { "name": "review_state", "type": "text" },
+        { "name": "search_text", "type": "text (generated)" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "medicines", "label": "medicines", "tag": "cabinet", "row": 1, "col": 2,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 66, "end_line": 83 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "patient_id", "type": "uuid", "key": "fk", "references": "patients.id" },
+        { "name": "catalogue_entry_id", "type": "uuid", "key": "fk", "references": "catalogue_entries.id" },
+        { "name": "display_name", "type": "text" },
+        { "name": "salts", "type": "text[]" },
+        { "name": "strength", "type": "text" },
+        { "name": "form", "type": "text" },
+        { "name": "purpose_label", "type": "jsonb" },
+        { "name": "status", "type": "text" },
+        { "name": "created_by_member_id", "type": "uuid", "key": "fk", "references": "members.id" },
+        { "name": "created_at", "type": "timestamptz" },
+        { "name": "confirmed_at", "type": "timestamptz" },
+        { "name": "stopped_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "strips", "label": "strips", "tag": "cabinet", "row": 2, "col": 2,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 86, "end_line": 100 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "batch", "type": "text" },
+        { "name": "expiry_month", "type": "date" },
+        { "name": "expiry_raw", "type": "text" },
+        { "name": "manufacturer", "type": "text" },
+        { "name": "pieces_count", "type": "integer" },
+        { "name": "source", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "reference_images", "label": "reference_images", "tag": "cabinet", "row": 3, "col": 2,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 102, "end_line": 114 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "strip_id", "type": "uuid", "key": "fk", "references": "strips.id" },
+        { "name": "r2_key", "type": "text", "key": "uk" },
+        { "name": "mime_type", "type": "text" },
+        { "name": "sha256", "type": "text" },
+        { "name": "view_type", "type": "text" },
+        { "name": "embedding", "type": "vector(1408)" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "extractions", "label": "extractions", "tag": "cabinet", "row": 4, "col": 2,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 116, "end_line": 129 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "strip_id", "type": "uuid", "key": "fk", "references": "strips.id" },
+        { "name": "input_r2_keys", "type": "text[]" },
+        { "name": "model", "type": "text" },
+        { "name": "fields", "type": "jsonb" },
+        { "name": "needs_retake_reason", "type": "text" },
+        { "name": "catalogue_entry_id", "type": "uuid", "key": "fk", "references": "catalogue_entries.id" },
+        { "name": "catalogue_score", "type": "real" },
+        { "name": "latency_ms", "type": "integer" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "schedules", "label": "schedules", "tag": "care", "row": 0, "col": 3,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 131, "end_line": 145 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "slots", "type": "jsonb" },
+        { "name": "frequency", "type": "jsonb" },
+        { "name": "start_date", "type": "date" },
+        { "name": "end_date", "type": "date" },
+        { "name": "doctor_note", "type": "text" },
+        { "name": "author_member_id", "type": "uuid", "key": "fk", "references": "members.id" },
+        { "name": "active", "type": "boolean" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "dose_events", "label": "dose_events", "tag": "care", "row": 1, "col": 3,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 147, "end_line": 162 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "patient_id", "type": "uuid", "key": "fk", "references": "patients.id" },
+        { "name": "schedule_id", "type": "uuid", "key": ["fk", "uk"], "references": "schedules.id" },
+        { "name": "medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "slot", "type": "text", "key": "uk" },
+        { "name": "scheduled_for", "type": "timestamptz", "key": "uk" },
+        { "name": "status", "type": "text" },
+        { "name": "confirmed_at", "type": "timestamptz" },
+        { "name": "channel", "type": "text" },
+        { "name": "skip_reason", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "identification_requests", "label": "identification_requests", "tag": "care", "row": 2, "col": 3,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 164, "end_line": 179 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "patient_id", "type": "uuid", "key": "fk", "references": "patients.id" },
+        { "name": "asked_by_phone", "type": "text" },
+        { "name": "query_r2_key", "type": "text" },
+        { "name": "candidates", "type": "jsonb" },
+        { "name": "decision", "type": "text" },
+        { "name": "chosen_medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "top_score", "type": "real" },
+        { "name": "margin", "type": "real" },
+        { "name": "caregiver_feedback", "type": "text" },
+        { "name": "corrected_medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "alerts", "label": "alerts", "tag": "care", "row": 3, "col": 3,
+      "sources": [{ "path": "supabase/migrations/20261128000001_core.sql", "line": 181, "end_line": 193 }],
+      "attributes": [
+        { "name": "id", "type": "uuid", "key": "pk" },
+        { "name": "household_id", "type": "uuid", "key": "fk", "references": "households.id" },
+        { "name": "type", "type": "text" },
+        { "name": "medicine_id", "type": "uuid", "key": "fk", "references": "medicines.id" },
+        { "name": "strip_id", "type": "uuid", "key": "fk", "references": "strips.id" },
+        { "name": "dose_event_id", "type": "uuid", "key": "fk", "references": "dose_events.id" },
+        { "name": "state", "type": "text" },
+        { "name": "dedupe_key", "type": "text", "key": "uk" },
+        { "name": "created_at", "type": "timestamptz" },
+        { "name": "sent_at", "type": "timestamptz" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "id": "conversations_household", "from": "conversations", "to": "households", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "conversations_member", "from": "conversations", "to": "members", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "outbound_household", "from": "outbound_messages", "to": "households", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "members_household", "from": "members", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "patients_household", "from": "patients", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "consent_household", "from": "consent_records", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "consent_patient", "from": "consent_records", "to": "patients", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "subscriptions_household", "from": "subscriptions", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "medicines_household", "from": "medicines", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "medicines_patient", "from": "medicines", "to": "patients", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "medicines_catalogue", "from": "medicines", "to": "catalogue_entries", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "medicines_creator", "from": "medicines", "to": "members", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "strips_household", "from": "strips", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "strips_medicine", "from": "strips", "to": "medicines", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "refimg_household", "from": "reference_images", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "refimg_strip", "from": "reference_images", "to": "strips", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "extractions_household", "from": "extractions", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "extractions_strip", "from": "extractions", "to": "strips", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "extractions_catalogue", "from": "extractions", "to": "catalogue_entries", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "schedules_household", "from": "schedules", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "schedules_medicine", "from": "schedules", "to": "medicines", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "schedules_author", "from": "schedules", "to": "members", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "dose_household", "from": "dose_events", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "dose_patient", "from": "dose_events", "to": "patients", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "dose_schedule", "from": "dose_events", "to": "schedules", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "dose_medicine", "from": "dose_events", "to": "medicines", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "ident_household", "from": "identification_requests", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "ident_patient", "from": "identification_requests", "to": "patients", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "ident_chosen", "from": "identification_requests", "to": "medicines", "label": "chosen", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "ident_corrected", "from": "identification_requests", "to": "medicines", "label": "corrected", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "alerts_household", "from": "alerts", "to": "households", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "alerts_medicine", "from": "alerts", "to": "medicines", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "alerts_strip", "from": "alerts", "to": "strips", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false },
+    { "id": "alerts_dose", "from": "alerts", "to": "dose_events", "fromCardinality": "many", "toCardinality": "one", "toOptional": true, "identifying": false }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Composite unique keys",
+      "items": [
+        "members: unique (household_id, phone).",
+        "catalogue_entries: unique (source, source_ref).",
+        "dose_events: unique (schedule_id, slot, scheduled_for)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dashed = nullable FK",
+      "items": [
+        "Nullable foreign keys draw dashed with an optional parent end.",
+        "members.user_id has no FK: it holds auth.users.id (Supabase Auth).",
+        "identification_requests references medicines twice: chosen and corrected."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Tenancy and access",
+      "items": [
+        "Tenant tables carry household_id; RLS policies live in migration 0002.",
+        "messaging tables (conversations, inbound_messages, outbound_messages) are server-only: service role, no household RLS.",
+        "catalogue_entries is global, not per household."
+      ]
+    }
+  ]
+}
