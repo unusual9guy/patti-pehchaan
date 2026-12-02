@@ -1,0 +1,39 @@
+[project]
+name = "pp-ml"
+version = "0.1.0"
+description = "Patti Pehchaan ML service: strip extraction, embeddings, closed-set identification, catalogue import"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.165.0",
+  "uvicorn==0.55.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.3",
+  "google-genai==3.6.1",
+  "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6", "mypy==2.4.1"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pp_ml*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+packages = ["pp_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
