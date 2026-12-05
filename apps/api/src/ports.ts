@@ -58,6 +58,12 @@ export interface MlClient {
   identify(query: ImageInput, candidates: IdentifyCandidateInput[]): Promise<IdentifyResponse>;
 }
 
+// ---------- PDF (label sheets) ----------
+export interface PdfRenderer {
+  /** Self-contained HTML (see renderLabelSheetHtml) -> A4 PDF bytes. */
+  render(html: string): Promise<Uint8Array>;
+}
+
 // ---------- Jobs ----------
 export const JOBS = {
   inbound: "wa.inbound", // process one webhook message

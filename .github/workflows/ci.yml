@@ -23,6 +23,8 @@ jobs:
       # Lockfile was written before the API and web deps were added; switch to --frozen-lockfile once refreshed.
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm --filter @pp/shared build
+      - name: Chromium for the golden-PDF test
+        run: pnpm --filter @pp/api exec playwright-core install --with-deps chromium
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

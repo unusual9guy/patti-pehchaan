@@ -1,0 +1,20 @@
+{
+  "hi": {
+    "pages": 3,
+    "fonts": [
+      "NotoSans-Bold",
+      "NotoSans-Regular",
+      "NotoSansDevanagari-Bold",
+      "NotoSansDevanagari-Regular"
+    ]
+  },
+  "bn": {
+    "pages": 3,
+    "fonts": [
+      "NotoSans-Bold",
+      "NotoSans-Regular",
+      "NotoSansBengali-Bold",
+      "NotoSansBengali-Regular"
+    ]
+  }
+}
