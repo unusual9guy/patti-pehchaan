@@ -111,6 +111,18 @@ export const MESSAGES = {
     hi: "हो गया। मैं {patient} को याद दिलाऊँगा: {slots}, {food}।\nPatti Pehchaan वही दोहराता है जो आपने लिखा। यह खुराक तय नहीं करता।",
     bn: "হয়ে গেছে। আমি {patient}-কে মনে করাব: {slots}, {food}।\nPatti Pehchaan আপনি যা লিখেছেন তাই বলে। এটা ডোজ ঠিক করে না।",
   },
+  labels_queued: {
+    review: "pending",
+    en: "Making your labels. The PDF will arrive here shortly; print it on A4 and stick one on each box.",
+    hi: "आपके लेबल बन रहे हैं। PDF जल्दी यहीं आएगा; A4 पर प्रिंट करें और हर डिब्बे पर एक चिपकाएँ।",
+    bn: "আপনার লেবেল তৈরি হচ্ছে। PDF একটু পরেই এখানে আসবে; A4-এ প্রিন্ট করে প্রতিটি বাক্সে একটা লাগান।",
+  },
+  labels_none: {
+    review: "pending",
+    en: "No saved medicines to label yet. Send a strip photo first.",
+    hi: "लेबल के लिए अभी कोई सेव दवाई नहीं है। पहले पत्ती की फ़ोटो भेजें।",
+    bn: "লেবেলের জন্য এখনো কোনো সেভ করা ওষুধ নেই। আগে পাতার ছবি পাঠান।",
+  },
   schedule_skipped: {
     review: "not_medical",
     en: "Okay, no reminders for {name} yet. Send another strip whenever you're ready.",
@@ -313,6 +325,7 @@ export const LABELS = {
   food_before: { review: "pending", en: "Before food", hi: "खाने से पहले", bn: "খাওয়ার আগে" },
   food_after: { review: "pending", en: "After food", hi: "खाने के बाद", bn: "খাওয়ার পরে" },
   food_any: { review: "pending", en: "Doesn't matter", hi: "कभी भी", bn: "যেকোনো সময়" },
+  btn_labels: { review: "pending", en: "Print labels", hi: "लेबल प्रिंट करें", bn: "লেবেল প্রিন্ট" },
   lang_en: { review: "not_medical", en: "English", hi: "English", bn: "English" },
   lang_hi: { review: "not_medical", en: "हिन्दी", hi: "हिन्दी", bn: "हिन्दी" },
   lang_bn: { review: "not_medical", en: "বাংলা", hi: "বাংলা", bn: "বাংলা" },
@@ -364,6 +377,7 @@ export const IDENTIFY_KEYWORDS = [
   "কোনটা",
   "eta konta",
 ];
+export const LABEL_KEYWORDS = ["labels", "label", "लेबल", "লেবেল"];
 export const HELP_KEYWORDS = ["help", "menu", "मदद", "সাহায্য"];
 export const STOP_KEYWORDS = ["stop", "रुको", "বন্ধ"];
 export const START_KEYWORDS = ["start"];

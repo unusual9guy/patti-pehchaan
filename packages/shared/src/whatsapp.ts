@@ -18,6 +18,8 @@ export const ACTION = {
   /** slots = comma list (morning,night) or "none" */
   slots: (medicineId: string, slots: string) => `slots:${medicineId}:${slots}`,
   food: (medicineId: string, slots: string, food: string) => `food:${medicineId}:${slots}:${food}`,
+  /** queue a label sheet for this patient's active medicines */
+  labels: (patientId: string) => `labels:${patientId}`,
   /** one dose event id stands for its whole group (same patient + scheduled_for) */
   dose: (action: "taken" | "later" | "skip", doseEventId: string) => `dose:${action}:${doseEventId}`,
 } as const;

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { t } from "@pp/shared";
 import { harness } from "./harness.js";
 
 const ASHA = "919830012345";
@@ -184,6 +185,57 @@ describe("schedule and reminders", () => {
     expect(h.wa.sent.length).toBe(before);
     await h.text(ASHA, "start");
     expect(h.lastText(ASHA)).toContain("back on");
+  });
+});
+
+describe("label request", () => {
+  const jobs = () => h.db.query<{ status: string; medicine_ids: string[]; copies: Record<string, number>; language: string }>("select status, medicine_ids, copies, language from label_jobs");
+
+  async function schedule(lang: "en" | "hi" | "bn" = "en") {
+    const medicineId = await addTelma(lang);
+    await h.pick(ASHA, `slots:${medicineId}:night`);
+    await h.tap(ASHA, `food:${medicineId}:night:after`);
+    return medicineId;
+  }
+
+  it("tapping Print labels after a schedule queues one job (10 copies when pieces unknown)", async () => {
+    const medicineId = await schedule();
+    const ids = h.lastIds(ASHA);
+    expect(ids).toHaveLength(1);
+    expect(ids[0]).toMatch(/^labels:/);
+    await h.tap(ASHA, ids[0]!);
+    expect(h.wa.textsTo(ASHA)).toContain(t("en", "labels_queued")); // ack, then the document
+    expect(h.wa.last(ASHA)!.kind).toBe("document");
+    const rows = await jobs();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.medicine_ids).toEqual([medicineId]);
+    expect(rows[0]!.copies).toEqual({ [medicineId]: 10 });
+  });
+
+  it("uses the strip's pieces_count as copies", async () => {
+    const medicineId = await schedule();
+    await h.db.query("update strips set pieces_count = 14");
+    await h.text(ASHA, "labels");
+    expect((await jobs())[0]!.copies).toEqual({ [medicineId]: 14 });
+  });
+
+  it.each([
+    ["en", "labels"],
+    ["hi", "लेबल"],
+    ["bn", "লেবেল"],
+  ] as const)("keyword %s queues a job and acks in that language", async (lang, word) => {
+    await schedule(lang);
+    await h.text(ASHA, word);
+    expect((await jobs())).toHaveLength(1);
+    expect((await jobs())[0]!.language).toBe(lang);
+    expect(h.wa.textsTo(ASHA)).toContain(t(lang, "labels_queued"));
+  });
+
+  it("says so when there is nothing to label", async () => {
+    await h.onboard(ASHA);
+    await h.text(ASHA, "labels");
+    expect(await jobs()).toHaveLength(0);
+    expect(h.lastText(ASHA)).toBe(t("en", "labels_none"));
   });
 });
 
