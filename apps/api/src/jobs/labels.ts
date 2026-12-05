@@ -24,15 +24,21 @@ export async function labelRenderJob(d: Deps, data: unknown): Promise<void> {
     if (!meds.length) throw new Error("no active medicines to label");
 
     const today = localDate(d.clock.now(), job.timezone);
-    const models = meds.map((m) =>
-      buildLabelModel({
-        medicine: { displayName: m.display_name, strength: m.strength, purposeLabel: m.purpose_label },
-        strip: { expiryMonth: m.expiry_month },
-        schedule: m.slots ? { slots: m.slots, frequency: m.frequency ?? { kind: "daily" } } : null,
-        language: job.language,
-        today,
-      }),
-    );
+    const base = d.config.PUBLIC_BASE_URL.replace(/\/+$/, "");
+    const models = [];
+    for (const m of meds) {
+      const token = await d.repo.mintQrToken(householdId, m.id);
+      models.push({
+        ...buildLabelModel({
+          medicine: { displayName: m.display_name, strength: m.strength, purposeLabel: m.purpose_label },
+          strip: { expiryMonth: m.expiry_month },
+          schedule: m.slots ? { slots: m.slots, frequency: m.frequency ?? { kind: "daily" } } : null,
+          language: job.language,
+          today,
+        }),
+        qrPayload: `${base}/q/${token}`,
+      });
+    }
     const html = renderLabelSheetHtml(models, meds.map((m) => job.copies[m.id] ?? 1), job.language);
     const pdf = await d.pdf.render(html);
 
