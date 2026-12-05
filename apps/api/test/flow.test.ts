@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { t } from "@pp/shared";
 import { harness } from "./harness.js";
 
 const ASHA = "919830012345";
@@ -203,7 +204,7 @@ describe("label request", () => {
     expect(ids).toHaveLength(1);
     expect(ids[0]).toMatch(/^labels:/);
     await h.tap(ASHA, ids[0]!);
-    expect(h.lastText(ASHA)).toContain("label"); // ack, then the document
+    expect(h.wa.textsTo(ASHA)).toContain(t("en", "labels_queued")); // ack, then the document
     expect(h.wa.last(ASHA)!.kind).toBe("document");
     const rows = await jobs();
     expect(rows).toHaveLength(1);
@@ -219,22 +220,22 @@ describe("label request", () => {
   });
 
   it.each([
-    ["en", "labels", "label"],
-    ["hi", "लेबल", "लेबल"],
-    ["bn", "লেবেল", "লেবেল"],
-  ] as const)("keyword %s queues a job and acks in that language", async (lang, word, ack) => {
+    ["en", "labels"],
+    ["hi", "लेबल"],
+    ["bn", "লেবেল"],
+  ] as const)("keyword %s queues a job and acks in that language", async (lang, word) => {
     await schedule(lang);
     await h.text(ASHA, word);
     expect((await jobs())).toHaveLength(1);
     expect((await jobs())[0]!.language).toBe(lang);
-    const acks = h.wa.textsTo(ASHA).filter((x) => x.includes(ack));
-    expect(acks.length).toBeGreaterThan(0);
+    expect(h.wa.textsTo(ASHA)).toContain(t(lang, "labels_queued"));
   });
 
   it("says so when there is nothing to label", async () => {
     await h.onboard(ASHA);
     await h.text(ASHA, "labels");
     expect(await jobs()).toHaveLength(0);
+    expect(h.lastText(ASHA)).toBe(t("en", "labels_none"));
   });
 });
 
