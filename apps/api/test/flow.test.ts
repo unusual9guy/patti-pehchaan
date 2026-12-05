@@ -187,6 +187,57 @@ describe("schedule and reminders", () => {
   });
 });
 
+describe("label request", () => {
+  const jobs = () => h.db.query<{ status: string; medicine_ids: string[]; copies: Record<string, number>; language: string }>("select status, medicine_ids, copies, language from label_jobs");
+
+  async function schedule(lang: "en" | "hi" | "bn" = "en") {
+    const medicineId = await addTelma(lang);
+    await h.pick(ASHA, `slots:${medicineId}:night`);
+    await h.tap(ASHA, `food:${medicineId}:night:after`);
+    return medicineId;
+  }
+
+  it("tapping Print labels after a schedule queues one job (10 copies when pieces unknown)", async () => {
+    const medicineId = await schedule();
+    const ids = h.lastIds(ASHA);
+    expect(ids).toHaveLength(1);
+    expect(ids[0]).toMatch(/^labels:/);
+    await h.tap(ASHA, ids[0]!);
+    expect(h.lastText(ASHA)).toContain("label"); // ack, then the document
+    expect(h.wa.last(ASHA)!.kind).toBe("document");
+    const rows = await jobs();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.medicine_ids).toEqual([medicineId]);
+    expect(rows[0]!.copies).toEqual({ [medicineId]: 10 });
+  });
+
+  it("uses the strip's pieces_count as copies", async () => {
+    const medicineId = await schedule();
+    await h.db.query("update strips set pieces_count = 14");
+    await h.text(ASHA, "labels");
+    expect((await jobs())[0]!.copies).toEqual({ [medicineId]: 14 });
+  });
+
+  it.each([
+    ["en", "labels", "label"],
+    ["hi", "लेबल", "लेबल"],
+    ["bn", "লেবেল", "লেবেল"],
+  ] as const)("keyword %s queues a job and acks in that language", async (lang, word, ack) => {
+    await schedule(lang);
+    await h.text(ASHA, word);
+    expect((await jobs())).toHaveLength(1);
+    expect((await jobs())[0]!.language).toBe(lang);
+    const acks = h.wa.textsTo(ASHA).filter((x) => x.includes(ack));
+    expect(acks.length).toBeGreaterThan(0);
+  });
+
+  it("says so when there is nothing to label", async () => {
+    await h.onboard(ASHA);
+    await h.text(ASHA, "labels");
+    expect(await jobs()).toHaveLength(0);
+  });
+});
+
 describe("identification (closed set, never guesses)", () => {
   it("answers when the piece matches a photographed strip", async () => {
     const medicineId = await addTelma();

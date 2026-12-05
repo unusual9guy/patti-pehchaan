@@ -10,6 +10,7 @@ import {
   HELP_KEYWORDS,
   IDENTIFY_KEYWORDS,
   isLanguage,
+  LABEL_KEYWORDS,
   joinList,
   label,
   localDate,
@@ -128,6 +129,10 @@ async function route(c: Ctx): Promise<void> {
   if (matches(text, IDENTIFY_KEYWORDS)) {
     await save(c, "awaiting_identify_photo");
     return void (await say(c, "identify_prompt"));
+  }
+  if (matches(text, LABEL_KEYWORDS)) {
+    const patient = await c.d.repo.patientForPhone(c.conv.household_id, m.from);
+    return patient ? requestLabels(c, patient.id) : void (await say(c, "labels_none"));
   }
   if (c.conv.state === "awaiting_fix" || c.conv.state === "awaiting_confirm") {
     const medicineId = c.conv.context.medicineId as string | undefined;
@@ -335,12 +340,18 @@ async function action(c: Ctx, id: string) {
       });
       await expandPatientDay(d, patient.id);
       await save(c, "idle");
-      return void (await say(c, "schedule_saved", {
-        patient: patient.name,
-        slots: joinList(c.lang, slots.map((s) => slotLabel(c.lang, s))),
-        food: foodLabel(c.lang, food),
+      return void (await reply(c, {
+        kind: "buttons",
+        body: t(c.lang, "schedule_saved", {
+          patient: patient.name,
+          slots: joinList(c.lang, slots.map((s) => slotLabel(c.lang, s))),
+          food: foodLabel(c.lang, food),
+        }),
+        buttons: [{ id: ACTION.labels(patient.id), title: label(c.lang, "btn_labels") }],
       }));
     }
+    case "labels":
+      return requestLabels(c, a.args[0]!);
     case "dose": {
       const [act, doseEventId] = a.args as ["taken" | "later" | "skip", string];
       const group = (await d.repo.doseGroupOf(doseEventId)).filter((g) => g.household_id === hh);
@@ -367,7 +378,31 @@ async function action(c: Ctx, id: string) {
   }
 }
 
-const slotsPrompt = (c: Ctx, v: MedicineView) => {
+const DEFAULT_LABEL_COPIES = 10;
+
+/** Queue a label.render job for the patient's active medicines; copies = strip pieces_count, else 10. */
+async function requestLabels(c: Ctx, patientId: string) {
+  const { d } = c;
+  const hh = c.conv.household_id!;
+  const views = [];
+  for (const { id } of await d.repo.activeMedicines(hh)) {
+    const v = await d.repo.medicineView(hh, id);
+    if (v && v.patient_id === patientId) views.push(v);
+  }
+  if (!views.length) return void (await say(c, "labels_none"));
+  const job = await d.repo.createLabelJob({
+    householdId: hh,
+    patientId,
+    medicineIds: views.map((v) => v.medicine_id),
+    copies: Object.fromEntries(views.map((v) => [v.medicine_id, v.pieces_count ?? DEFAULT_LABEL_COPIES])),
+    language: c.lang,
+    requestedByMemberId: c.conv.member_id,
+  });
+  await d.queue.send(JOBS.labelRender, { householdId: hh, jobId: job.id }, { singletonKey: `label:${job.id}` });
+  await say(c, "labels_queued");
+}
+
+const slotsPrompt =(c: Ctx, v: MedicineView) => {
   const row = (csv: string, title: string) => ({ id: ACTION.slots(v.medicine_id, csv), title });
   return reply(c, {
     kind: "list",

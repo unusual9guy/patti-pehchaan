@@ -33,6 +33,8 @@ stateDiagram-v2
   awaiting_identify_photo --> idle: photo / identify then answer, ask_chemist or not_in_cabinet
   idle --> idle: photo captioned what is this / identify in one step
 
+  idle --> idle: text labels or tap Print labels / queue label.render, labels_queued, PDF follows as a document
+
   idle --> stopped: STOP / stopped, reminders paused
   awaiting_confirm --> stopped: STOP
   awaiting_slots --> stopped: STOP
@@ -56,6 +58,7 @@ stateDiagram-v2
 | Intent | English | Hindi | Bangla | Where |
 |---|---|---|---|---|
 | Identify a piece | what is this, which one, identify, kaunsi, kaun si | यह कौन सी है, ये कौन सी है, कौन सी | এটা কোনটা, কোনটা, eta konta | `IDENTIFY_KEYWORDS` |
+| Print labels | labels, label | लेबल | লেবেল | `LABEL_KEYWORDS` |
 | Help | help, menu | मदद | সাহায্য | `HELP_KEYWORDS` |
 | Stop | stop | रुको | বন্ধ | `STOP_KEYWORDS` |
 | Start again | start | start | start | `START_KEYWORDS` |
@@ -73,6 +76,7 @@ Expiry text accepts `08/2027`, `8-27`, `08.2027`, `Aug 2027`, `DEC. 26`. A full 
 | `confirm:MID` `fix:MID` | `confirm_summary` | MID = medicines.id |
 | `slots:MID:morning,night` or `slots:MID:none` | `ask_slots` list | comma list of morning, afternoon, night |
 | `food:MID:SLOTS:before` `after` `any` | `ask_food` | completes the schedule |
+| `labels:PID` | `schedule_saved` | PID = patients.id; queues a label sheet, copies per medicine = strip pieces_count else 10 |
 | `dose:taken:DID` `dose:later:DID` `dose:skip:DID` | `reminder`, template `dose_reminder` | DID = any dose_events.id of the group |
 
 WhatsApp limits enforced by tests: 3 reply buttons, button title 20 characters, 10 list rows, row title 24 characters (`WA_LIMITS`).
