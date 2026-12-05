@@ -47,7 +47,13 @@ export function createApp(d: Deps) {
   app.get("/q/:token", async (c) => {
     c.header("X-Robots-Tag", "noindex");
     c.header("Cache-Control", "no-store");
-    const row = await d.repo.qrPage(c.req.param("token"));
+    let row;
+    try {
+      row = await d.repo.qrPage(c.req.param("token"));
+    } catch (err) {
+      d.log.error("qr page lookup failed", { err: String(err) });
+      return c.text("Service unavailable. Try again shortly.", 503);
+    }
     if (!row) return c.html(qrNotFoundHtml(), 404);
     return c.html(qrPageHtml(row, d.clock.now()));
   });

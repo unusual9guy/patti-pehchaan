@@ -121,6 +121,22 @@ describe("GET /q/:token", () => {
     expect(b.headers.get("cache-control")).toBe("no-store");
   });
 
+  it("answers 503 with the privacy headers when the database fails", async () => {
+    const orig = h.d.repo.qrPage;
+    h.d.repo.qrPage = async () => {
+      throw new Error("db down");
+    };
+    try {
+      const res = await h.app.request(`/q/${token}`);
+      expect(res.status).toBe(503);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex");
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(await res.text()).not.toContain("db down");
+    } finally {
+      h.d.repo.qrPage = orig;
+    }
+  });
+
   it("escapes HTML in the medicine name", async () => {
     const t = await h.d.repo.mintQrToken(HH, MX);
     const html = await (await h.app.request(`/q/${t}`)).text();
