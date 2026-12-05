@@ -13,7 +13,9 @@ RUN pnpm install --frozen-lockfile --filter @pp/api... && pnpm --filter @pp/shar
  && pnpm deploy --filter @pp/api --prod /out
 
 FROM node:22-slim
-ENV NODE_ENV=production PORT=8080
+ENV NODE_ENV=production PORT=8080 PDF_CHROMIUM_PATH=/usr/bin/chromium
+# Chromium renders label-sheet PDFs (PDF_RENDERER=chromium); fonts ship via @fontsource.
+RUN apt-get update && apt-get install -y --no-install-recommends chromium && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /out ./apps/api
 COPY --from=build /repo/supabase/migrations ./supabase/migrations

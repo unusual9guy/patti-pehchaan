@@ -32,6 +32,10 @@ const Env = z.object({
   R2_SECRET_ACCESS_KEY: z.string().optional(),
   R2_BUCKET: z.string().default("patti-pehchaan-private"),
 
+  // Label-sheet PDFs. "fake" = no browser; "chromium" = playwright-core (PDF_CHROMIUM_PATH or its own install).
+  PDF_RENDERER: z.enum(["fake", "chromium"]).default("fake"),
+  PDF_CHROMIUM_PATH: z.string().optional(),
+
   // Behaviour
   CATALOGUE_MIN_SCORE: z.coerce.number().default(0.45),
   ESCALATE_AFTER_MIN: z.coerce.number().default(60),

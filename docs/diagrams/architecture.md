@@ -59,6 +59,7 @@ flowchart LR
 | `MlClient` `extract`, `embed`, `identify` | `HttpMl` to services/ml | `FakeMl` in-process, same decision rule | `ML_URL` set |
 | `MediaStore` `put`, `get`, `signedUrl` | `R2Store` | `MemoryStore` | all three `R2_*` keys set |
 | `JobQueue` `send`, `work`, `schedule` | `BossQueue` (pg-boss) | `MemoryQueue` drained in-process | `DATABASE_URL` set |
+| `PdfRenderer` `render(html)` to A4 PDF | `ChromiumPdf` (playwright-core, local Noto fonts) | `FakePdf` records html | `PDF_RENDERER=chromium` |
 | `Db` `query`, `tx` | `postgresDb` (postgres.js, `prepare:false`) | `pgliteDb` (PGlite + vector + pg_trgm, real migrations) | `DATABASE_URL` set |
 
 `APP_ENV=production` refuses every fake, the default secrets, and any clinical copy still marked `review: "pending"` (`apps/api/src/config.ts`). The ML service has the same guard (`services/ml/pp_ml/config.py`).
