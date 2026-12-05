@@ -271,7 +271,8 @@ sequenceDiagram
   Q->>J: label.render householdId, jobId
   J->>DB: label_jobs by household_id and id, requester phone
   J->>DB: active medicines of the patient, latest strip, active schedule, all filtered by household_id
-  J->>PDF: render(renderLabelSheetHtml of LabelModels)
+  J->>DB: mintQrToken per medicine, reuses the live qr_tokens row or inserts a new one, filtered by household_id
+  J->>PDF: render(renderLabelSheetHtml of LabelModels, qrPayload = PUBLIC_BASE_URL/q/TOKEN)
   PDF-->>J: A4 PDF bytes
   J->>R2: put households/HID/labels/JOB.pdf
   J->>DB: label_jobs status rendered, r2_key

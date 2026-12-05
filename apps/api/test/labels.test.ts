@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { createApp } from "../src/app.js";
 import { FakeMl } from "../src/adapters/ml-fake.js";
 import { FakePdf } from "../src/adapters/pdf-fake.js";
 import { JOB_POLICY, MemoryQueue } from "../src/adapters/queue.js";
@@ -135,6 +136,50 @@ describe("label.render", () => {
     const all = s.logs.join("\n");
     expect(all).not.toContain(PHONE);
     expect(all).toContain("5678");
+  });
+
+  it("puts one QR per medicine on the sheet; each URL holds only the token and resolves to 200", async () => {
+    const s = await setup();
+    close = () => s.db.close();
+    const hh = await s.household(PHONE, [{ name: "Telma", status: "active" }, { name: "Glycomet", status: "active" }]);
+    const j = await s.job(hh);
+    await s.queue.send(JOBS.labelRender, { householdId: hh.householdId, jobId: j.id });
+    await s.queue.drain();
+
+    const html = (s.pdf as FakePdf).rendered.join("");
+    expect(html.match(/<svg class="qr"/g)).toHaveLength(2);
+    const app = createApp(s.d);
+    const toks = await s.db.query<{ token: string }>("select token from public.qr_tokens where household_id = $1", [hh.householdId]);
+    expect(toks).toHaveLength(2);
+    for (const t of toks) {
+      expect(t.token).not.toContain(hh.householdId);
+      expect((await app.request(`/q/${t.token}`)).status).toBe(200);
+    }
+  });
+
+  it("reprint reuses the URL; after revoke a reprint mints a new one and the old gives 404", async () => {
+    const s = await setup();
+    close = () => s.db.close();
+    const hh = await s.household(PHONE, [{ name: "Telma", status: "active" }]);
+    const run = async () => {
+      const j = await s.job(hh);
+      await s.queue.send(JOBS.labelRender, { householdId: hh.householdId, jobId: j.id });
+      await s.queue.drain();
+    };
+    const live = async () => (await s.db.query<{ token: string }>("select token from public.qr_tokens where household_id = $1 and revoked_at is null", [hh.householdId])).map((r) => r.token);
+    await run();
+    const first = await live();
+    await run();
+    expect(await live()).toEqual(first);
+
+    await s.repo.revokeQrTokens(hh.householdId, hh.ids[0]!);
+    await run();
+    const second = await live();
+    expect(second).toHaveLength(1);
+    expect(second[0]).not.toBe(first[0]);
+    const app = createApp(s.d);
+    expect((await app.request(`/q/${first[0]}`)).status).toBe(404);
+    expect((await app.request(`/q/${second[0]}`)).status).toBe(200);
   });
 
   it("maps a document to the Graph API payload", () => {
