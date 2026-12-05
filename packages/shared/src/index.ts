@@ -4,5 +4,6 @@ export * from "./entitlements.js";
 export * from "./time.js";
 export * from "./schedule.js";
 export * from "./alerts.js";
+export * from "./label.js";
 export * from "./whatsapp.js";
 export * from "./i18n/index.js";

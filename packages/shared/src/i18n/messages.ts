@@ -285,6 +285,11 @@ export const MESSAGES = {
     hi: "बदल दिया।",
     bn: "বদলে দিলাম।",
   },
+  label_expired: { review: "pending", en: "EXPIRED - do not use", hi: "समय सीमा समाप्त - न लें", bn: "মেয়াদ শেষ - খাবেন না" },
+  label_no_schedule: { review: "pending", en: "Timing not set. Ask your caregiver.", hi: "समय तय नहीं है। अपने देखभालकर्ता से पूछें।", bn: "সময় ঠিক করা নেই। যত্নকারীকে জিজ্ঞাসা করুন।" },
+  label_qty: { review: "pending", en: "{n} each time", hi: "हर बार {n}", bn: "প্রতিবার {n}" },
+  label_freq_alternate: { review: "pending", en: "Every other day", hi: "एक दिन छोड़कर", bn: "একদিন পরপর" },
+  label_freq_weekly: { review: "pending", en: "Only on set days", hi: "केवल तय दिनों पर", bn: "শুধু নির্দিষ্ট দিনে" },
 } satisfies Record<string, Entry>;
 
 export type MessageKey = keyof typeof MESSAGES;
