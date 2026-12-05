@@ -36,6 +36,9 @@ const Env = z.object({
   PDF_RENDERER: z.enum(["fake", "chromium"]).default("fake"),
   PDF_CHROMIUM_PATH: z.string().optional(),
 
+  // Origin that QR label links point to, e.g. https://pp.example.in (no trailing slash).
+  PUBLIC_BASE_URL: z.string().default("http://localhost:8080"),
+
   // Behaviour
   CATALOGUE_MIN_SCORE: z.coerce.number().default(0.45),
   ESCALATE_AFTER_MIN: z.coerce.number().default(60),

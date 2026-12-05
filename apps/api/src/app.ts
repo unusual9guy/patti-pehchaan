@@ -2,12 +2,14 @@ import { Hono } from "hono";
 import type { Deps } from "./context.js";
 import { maskPhone } from "./context.js";
 import { JOBS } from "./ports.js";
+import { qrNotFoundHtml, qrPageHtml } from "./public-page.js";
 import { parseWebhook, verifySignature } from "./whatsapp/webhook.js";
 
 /**
  * HTTP surface (Cloud Run, asia-south1):
  *   GET  /healthz                       liveness
  *   GET  /webhooks/whatsapp             Meta verification: hub.mode=subscribe, hub.verify_token, hub.challenge
+ *   GET  /q/:token                      public medicine page (no login); identical 404 for unknown or revoked tokens
  *   POST /webhooks/whatsapp             X-Hub-Signature-256 required when WA_APP_SECRET is set.
  *                                       Acks 200 fast; each message becomes a wa.inbound job.
  */
@@ -40,6 +42,14 @@ export function createApp(d: Deps) {
       d.log.info("inbound queued", { from: maskPhone(m.from), kind: m.kind });
     }
     return c.text("ok"); // statuses and empty batches also get 200 so Meta stops retrying
+  });
+
+  app.get("/q/:token", async (c) => {
+    c.header("X-Robots-Tag", "noindex");
+    c.header("Cache-Control", "no-store");
+    const row = await d.repo.qrPage(c.req.param("token"));
+    if (!row) return c.html(qrNotFoundHtml(), 404);
+    return c.html(qrPageHtml(row, d.clock.now()));
   });
 
   return app;

@@ -14,7 +14,7 @@ flowchart LR
   end
 
   subgraph gcp["Google Cloud Run, asia-south1"]
-    API["pp-api, Hono on Node 22<br/>GET /healthz<br/>GET /webhooks/whatsapp verify<br/>POST /webhooks/whatsapp receive"]
+    API["pp-api, Hono on Node 22<br/>GET /healthz<br/>GET /webhooks/whatsapp verify<br/>POST /webhooks/whatsapp receive<br/>GET /q/TOKEN public medicine page"]
     WRK["pp-worker, same image<br/>pg-boss workers + IST crons<br/>min instances 1"]
     ML["pp-ml, FastAPI on Python 3.13<br/>POST /v1/extract<br/>POST /v1/embed<br/>POST /v1/identify<br/>auth: Bearer ML_SHARED_SECRET"]
     WEB["apps/web, Next.js 16<br/>landing page now<br/>dashboard planned"]
@@ -38,6 +38,7 @@ flowchart LR
   API -->|"200 ok fast, then enqueue wa.inbound<br/>singletonKey in:wamid"| BOSS
   BOSS -->|"wa.inbound, image.embed,<br/>reminder.send, dose.escalate,<br/>dose.expand_day, alerts.expiry_scan,<br/>digest.weekly, label.render"| WRK
   WRK -->|"GET media-id, GET url<br/>POST phone-number-id/messages<br/>timeout 15 s"| WA
+  PT -->|"scans label QR, GET /q/TOKEN<br/>no login"| API
   WA -->|"messages, templates"| CG
   WA -->|"reminders"| PT
   WRK -->|"SQL via postgres.js, service role<br/>bypasses RLS, filters household_id"| PG
@@ -50,6 +51,10 @@ flowchart LR
   RZP -.->|"POST /webhooks/razorpay planned<br/>X-Razorpay-Signature"| API
   WRK -.->|"planned"| TTS
 ```
+
+## Public medicine page
+
+`GET /q/:token` (`apps/api/src/public-page.ts`) is the only unauthenticated endpoint. It looks the token up in `qr_tokens` and renders plain HTML in the patient's language: name, strength, purpose, the caregiver-entered schedule (from the `schedules` row through `buildLabelModel`), expiry and an "ask your chemist" line. It shows no phone, patient name or id. Unknown, revoked and stopped-medicine tokens return the same 404 body. Every response carries `X-Robots-Tag: noindex` and `Cache-Control: no-store`. `PUBLIC_BASE_URL` is the origin that QR links use.
 
 ## Ports and adapters
 

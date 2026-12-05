@@ -286,6 +286,24 @@ sequenceDiagram
   end
 ```
 
+## 6a. Public medicine page
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor PT as Anyone scanning the label QR
+  participant API as api GET /q/:token
+  participant DB as Postgres
+
+  PT->>API: GET /q/TOKEN, no login
+  API->>DB: qr_tokens by token, not revoked, medicine not stopped, with latest strip and active schedule
+  alt unknown, revoked or stopped
+    API-->>PT: 404 same body, X-Robots-Tag noindex, Cache-Control no-store
+  else live
+    API-->>PT: 200 HTML from buildLabelModel in the patient language, escaped, same headers
+  end
+```
+
 ## 7. Payments (planned, not built)
 
 ```mermaid

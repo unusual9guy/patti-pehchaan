@@ -625,6 +625,30 @@ export class Repo {
     return r[0] ? { displayName: r[0].display_name, strength: r[0].strength } : null;
   }
 
+  /** Public page data by token only: display fields, latest strip expiry, active schedule row and the patient's language. No ids, phone or patient name. */
+  async qrPage(token: string) {
+    const r = await this.db.query<{
+      display_name: string;
+      strength: string | null;
+      purpose_label: Partial<Record<Language, string>> | null;
+      expiry_month: string | null;
+      slots: ScheduleSlot[] | null;
+      frequency: Frequency | null;
+      language: Language | null;
+      timezone: string | null;
+    }>(
+      `select m.display_name, m.strength, m.purpose_label, st.expiry_month::text as expiry_month, sc.slots, sc.frequency, p.language, p.timezone
+       from public.qr_tokens q
+       join public.medicines m on m.id = q.medicine_id and m.household_id = q.household_id
+       left join public.patients p on p.id = m.patient_id and p.household_id = m.household_id
+       left join lateral (select expiry_month from public.strips where household_id = m.household_id and medicine_id = m.id order by created_at desc limit 1) st on true
+       left join lateral (select slots, frequency from public.schedules where household_id = m.household_id and medicine_id = m.id and active order by created_at desc limit 1) sc on true
+       where q.token = $1 and q.revoked_at is null and m.status <> 'stopped'`,
+      [token],
+    );
+    return r[0] ?? null;
+  }
+
   /** Revokes the medicine's live tokens; returns how many. */
   async revokeQrTokens(householdId: string, medicineId: string): Promise<number> {
     const r = await this.db.query<{ id: string }>(
