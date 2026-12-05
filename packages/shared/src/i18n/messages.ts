@@ -302,6 +302,9 @@ export const MESSAGES = {
   label_qty: { review: "pending", en: "{n} each time", hi: "हर बार {n}", bn: "প্রতিবার {n}" },
   label_freq_alternate: { review: "pending", en: "Every other day", hi: "एक दिन छोड़कर", bn: "একদিন পরপর" },
   label_freq_weekly: { review: "pending", en: "Only on set days", hi: "केवल तय दिनों पर", bn: "শুধু নির্দিষ্ট দিনে" },
+  qr_ask_chemist: { review: "pending", en: "If you are unsure, ask your chemist.", hi: "अगर शक हो तो अपने केमिस्ट से पूछें।", bn: "সন্দেহ হলে আপনার কেমিস্টকে জিজ্ঞাসা করুন।" },
+  qr_not_found: { review: "pending", en: "This page is not available.", hi: "यह पन्ना उपलब्ध नहीं है।", bn: "এই পাতাটি পাওয়া যাচ্ছে না।" },
+  qr_unavailable: { review: "pending", en: "Service unavailable. Please try again shortly.", hi: "सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर में फिर कोशिश करें।", bn: "পরিষেবা এখন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।" },
 } satisfies Record<string, Entry>;
 
 export type MessageKey = keyof typeof MESSAGES;
