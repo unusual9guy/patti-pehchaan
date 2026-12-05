@@ -1,3 +1,4 @@
+import { renderLabelSheetHtml, type LabelModel } from "@pp/shared";
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
 import { FakeMl } from "../src/adapters/ml-fake.js";
@@ -12,6 +13,12 @@ import { pgliteDb } from "../src/db/pglite.js";
 import { registerWorkers } from "../src/jobs/register.js";
 import { JOBS, type PdfRenderer } from "../src/ports.js";
 import { Repo } from "../src/repo.js";
+
+/** The QR drawing the sheet renderer produces for a payload, so tests can tell which URL a label encodes. */
+function qrFor(payload: string): string {
+  const m = { title: "x", purpose: "", slots: [], frequencyText: null, noScheduleText: null, expiry: null, expired: false, expiredText: null, qrPayload: payload } as unknown as LabelModel;
+  return renderLabelSheetHtml([m], [1]).match(/<svg class="qr".*?<\/svg>/s)![0];
+}
 
 const PHONE = "919812345678";
 const OTHER = "919800000001";
@@ -151,10 +158,16 @@ describe("label.render", () => {
     const app = createApp(s.d);
     const toks = await s.db.query<{ token: string }>("select token from public.qr_tokens where household_id = $1", [hh.householdId]);
     expect(toks).toHaveLength(2);
+    const base = s.d.config.PUBLIC_BASE_URL.replace(/\/+$/, "");
     for (const t of toks) {
       expect(t.token).not.toContain(hh.householdId);
       expect((await app.request(`/q/${t.token}`)).status).toBe(200);
+      const url = `${base}/q/${t.token}`;
+      expect(html).toContain(qrFor(url)); // the drawn QR encodes exactly this URL
+      expect(url).not.toContain(hh.householdId);
+      expect(url).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
     }
+    for (const id of hh.ids) expect(html).not.toContain(qrFor(`${base}/m/${id}`));
   });
 
   it("reprint reuses the URL; after revoke a reprint mints a new one and the old gives 404", async () => {
