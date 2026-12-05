@@ -47,7 +47,7 @@ const Env = z.object({
 });
 
 export type Config = z.infer<typeof Env> & {
-  stubs: { db: boolean; whatsapp: boolean; ml: boolean; storage: boolean; queue: boolean };
+  stubs: { db: boolean; whatsapp: boolean; ml: boolean; storage: boolean; queue: boolean; pdf: boolean };
 };
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -58,6 +58,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ml: !c.ML_URL,
     storage: !(c.R2_ACCOUNT_ID && c.R2_ACCESS_KEY_ID && c.R2_SECRET_ACCESS_KEY),
     queue: !c.DATABASE_URL, // pg-boss needs real Postgres
+    pdf: c.PDF_RENDERER !== "chromium",
   };
   if (c.APP_ENV === "production") {
     const on = Object.entries(stubs).filter(([, v]) => v).map(([k]) => k);

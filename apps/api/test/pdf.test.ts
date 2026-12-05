@@ -7,7 +7,9 @@ import { describe, expect, it } from "vitest";
 import { ChromiumPdf } from "../src/adapters/pdf-chromium.js";
 import { FakePdf } from "../src/adapters/pdf-fake.js";
 import { loadConfig } from "../src/config.js";
+import { buildDeps } from "../src/deps.js";
 
+const quiet = { info() {}, warn() {}, error() {} } as never;
 const goldenUrl = new URL("./golden/labels.pdf.json", import.meta.url);
 type Golden = Record<string, { pages: number; fonts: string[] }> & { maxBytes?: never };
 
@@ -57,9 +59,9 @@ describe("PdfRenderer", () => {
     expect(f.rendered).toEqual(["<p>x</p>"]);
   });
 
-  it("deps use the fake unless PDF_RENDERER=chromium", () => {
-    expect(loadConfig({}).PDF_RENDERER).toBe("fake");
-    expect(loadConfig({ PDF_RENDERER: "chromium" }).PDF_RENDERER).toBe("chromium");
+  it("deps use the fake unless PDF_RENDERER=chromium", async () => {
+    expect((await buildDeps(loadConfig({}), quiet)).pdf).toBeInstanceOf(FakePdf);
+    expect((await buildDeps(loadConfig({ PDF_RENDERER: "chromium" }), quiet)).pdf).toBeInstanceOf(ChromiumPdf);
   });
 
   describe.skipIf(!exe)("chromium adapter (golden)", () => {
