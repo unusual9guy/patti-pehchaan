@@ -41,6 +41,8 @@ export function renderText(m: OutMsg): string {
       return `${m.body}\n[${m.buttons.map((b) => b.title).join("] [")}]`;
     case "list":
       return `${m.body}\n(${m.button}: ${m.rows.map((r) => r.title).join(" | ")})`;
+    case "document":
+      return `document:${m.filename}`;
     case "template":
       return `template:${m.name}/${m.language}(${m.bodyParams.join(" | ")})`;
   }

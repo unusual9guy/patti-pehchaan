@@ -3,6 +3,7 @@ import type { Deps } from "../context.js";
 import { JOBS } from "../ports.js";
 import { reviveInbound } from "../whatsapp/webhook.js";
 import { expandAll } from "./doses.js";
+import { labelRenderJob } from "./labels.js";
 import { digestJob, embedJob, escalateJob, expiryScanJob, reminderJob } from "./handlers.js";
 
 export const TZ = "Asia/Kolkata";
@@ -22,5 +23,6 @@ export async function registerWorkers(d: Deps, opts: { schedules?: boolean } = {
   await d.queue.work(JOBS.expandDay, async () => void (await expandAll(d)));
   await d.queue.work(JOBS.expiryScan, async () => void (await expiryScanJob(d)));
   await d.queue.work(JOBS.digest, () => digestJob(d));
+  await d.queue.work(JOBS.labelRender, (data) => labelRenderJob(d, data));
   if (opts.schedules !== false) for (const c of CRONS) await d.queue.schedule(c.name, c.cron, {}, TZ);
 }

@@ -539,6 +539,51 @@ export class Repo {
     return r[0]!;
   }
 
+  /** The job plus who asked (phone) and the patient's timezone. Null when the id is not in this household. */
+  async labelJob(householdId: string, id: string) {
+    const r = await this.db.query<{
+      id: string;
+      household_id: string;
+      patient_id: string;
+      medicine_ids: string[];
+      copies: Record<string, number>;
+      language: Language;
+      status: LabelJobStatus;
+      phone: string | null;
+      timezone: string;
+    }>(
+      `select j.id, j.household_id, j.patient_id, j.medicine_ids, j.copies, j.language, j.status, mem.phone, p.timezone
+       from public.label_jobs j
+       join public.patients p on p.id = j.patient_id and p.household_id = j.household_id
+       left join public.members mem on mem.id = j.requested_by_member_id and mem.household_id = j.household_id
+       where j.household_id = $1 and j.id = $2`,
+      [householdId, id],
+    );
+    return r[0] ?? null;
+  }
+
+  /** The patient's active medicines (all of them when `medicineIds` is empty) with latest strip expiry and active schedule. */
+  async labelMedicines(householdId: string, patientId: string, medicineIds: string[]) {
+    return this.db.query<{
+      id: string;
+      display_name: string;
+      strength: string | null;
+      purpose_label: Partial<Record<Language, string>> | null;
+      expiry_month: string | null;
+      slots: ScheduleSlot[] | null;
+      frequency: Frequency | null;
+    }>(
+      `select m.id, m.display_name, m.strength, m.purpose_label, st.expiry_month::text as expiry_month, sc.slots, sc.frequency
+       from public.medicines m
+       left join lateral (select expiry_month from public.strips where household_id = m.household_id and medicine_id = m.id order by created_at desc limit 1) st on true
+       left join lateral (select slots, frequency from public.schedules where household_id = m.household_id and medicine_id = m.id and active order by created_at desc limit 1) sc on true
+       where m.household_id = $1 and m.patient_id = $2 and m.status = 'active'
+         and (cardinality($3::uuid[]) = 0 or m.id = any($3::uuid[]))
+       order by m.display_name`,
+      [householdId, patientId, medicineIds],
+    );
+  }
+
   /** True when a row of this household was updated. */
   async setLabelJobStatus(householdId: string, id: string, status: LabelJobStatus, extra: { r2Key?: string; error?: string } = {}): Promise<boolean> {
     const r = await this.db.query<{ id: string }>(

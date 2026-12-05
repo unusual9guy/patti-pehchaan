@@ -50,6 +50,7 @@ export const JOB_POLICY: Record<JobName, { retryLimit: number; retryDelay: numbe
   "dose.escalate": { retryLimit: 3, retryDelay: 20, expireInSeconds: 60 },
   "alerts.expiry_scan": { retryLimit: 2, retryDelay: 300, expireInSeconds: 900 },
   "digest.weekly": { retryLimit: 2, retryDelay: 300, expireInSeconds: 900 },
+  "label.render": { retryLimit: 3, retryDelay: 30, expireInSeconds: 180 },
 };
 
 /** pg-boss on the same Supabase Postgres (schema `pgboss`). Needs a direct or session-pooler URL. */
