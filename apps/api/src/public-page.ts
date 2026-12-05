@@ -45,3 +45,6 @@ export function qrPageHtml(r: QrPageRow, now: Date): string {
 
 /** One fixed body for unknown, revoked and stopped alike, so a token's state is not revealed. */
 export const qrNotFoundHtml = (): string => page("en", "Not available", `<p>${esc(t("en", "qr_not_found"))}</p>`);
+
+/** Shown when the database is down; the language is unknown without the lookup, so English. */
+export const qrUnavailableHtml = (): string => page("en", "Unavailable", `<p>${esc(t("en", "qr_unavailable"))}</p>`);

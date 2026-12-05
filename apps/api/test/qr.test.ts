@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 import { pgliteDb } from "../src/db/pglite.js";
 import { Repo } from "../src/repo.js";
+import { t } from "@pp/shared";
 import { harness } from "./harness.js";
 
 let raw: PGlite;
@@ -131,7 +132,9 @@ describe("GET /q/:token", () => {
       expect(res.status).toBe(503);
       expect(res.headers.get("x-robots-tag")).toBe("noindex");
       expect(res.headers.get("cache-control")).toBe("no-store");
-      expect(await res.text()).not.toContain("db down");
+      const body = await res.text();
+      expect(body).toContain(t("en", "qr_unavailable"));
+      expect(body).not.toContain("db down");
     } finally {
       h.d.repo.qrPage = orig;
     }

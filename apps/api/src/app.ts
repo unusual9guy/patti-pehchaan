@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import type { Deps } from "./context.js";
 import { maskPhone } from "./context.js";
 import { JOBS } from "./ports.js";
-import { qrNotFoundHtml, qrPageHtml } from "./public-page.js";
+import { qrNotFoundHtml, qrPageHtml, qrUnavailableHtml } from "./public-page.js";
 import { parseWebhook, verifySignature } from "./whatsapp/webhook.js";
 
 /**
@@ -52,7 +52,7 @@ export function createApp(d: Deps) {
       row = await d.repo.qrPage(c.req.param("token"));
     } catch (err) {
       d.log.error("qr page lookup failed", { err: String(err) });
-      return c.text("Service unavailable. Try again shortly.", 503);
+      return c.html(qrUnavailableHtml(), 503);
     }
     if (!row) return c.html(qrNotFoundHtml(), 404);
     return c.html(qrPageHtml(row, d.clock.now()));
