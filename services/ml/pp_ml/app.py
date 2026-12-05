@@ -16,6 +16,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 
 from .config import Settings, get_settings
 from .extraction.postprocess import finalize
+from .extraction.qr import decode_h2
 from .identify.service import identify
 from .providers import Providers, build
 from .schemas import (
@@ -57,6 +58,10 @@ def create_app(settings: Settings | None = None, providers: Providers | None = N
         except Exception as e:  # provider failure -> 502, API replies error_generic and retries
             log.error("extract failed: %s", type(e).__name__)
             raise HTTPException(status_code=502, detail="extractor_failed") from e
+        h2 = decode_h2(req.images)
+        if h2:  # QR beats OCR for batch and expiry only
+            raw.batch_number, raw.expiry_text, raw.h2_qr_present = h2.batch, h2.expiry_text, True
+            raw.confidences.batch_number = raw.confidences.expiry = 1.0
         ms = int((time.perf_counter() - t0) * 1000)
         log.info("extract ok model=%s images=%d ms=%d", p.extractor.name, len(req.images), ms)
         return finalize(raw, p.extractor.name, ms)
