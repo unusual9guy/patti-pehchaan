@@ -1,6 +1,7 @@
 import io
 
 import numpy as np
+import pytest
 import zxingcpp
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -44,6 +45,14 @@ def test_no_qr_leaves_ocr_unchanged(client: TestClient) -> None:
 def test_unparseable_payload_falls_back_to_ocr(client: TestClient) -> None:
     plain = extract(client, b"any photo")
     body = extract(client, qr_png("https://example.com/not-h2"))
+    assert body["fields"] == plain["fields"]
+    assert body["confidences"] == plain["confidences"]
+
+
+def test_decompression_bomb_leaves_ocr_unchanged(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    plain = extract(client, b"any photo")
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 10)  # any real photo now counts as a bomb
+    body = extract(client, qr_png("BN=QR123X|EXP=03/2029"))
     assert body["fields"] == plain["fields"]
     assert body["confidences"] == plain["confidences"]
 

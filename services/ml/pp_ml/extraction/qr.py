@@ -39,8 +39,8 @@ def decode_h2(images: list[ImageIn]) -> H2Data | None:
     for img in images:
         try:
             pixels = np.array(Image.open(io.BytesIO(base64.b64decode(img.b64))).convert("L"))
-        except (binascii.Error, OSError, ValueError):
-            continue  # not a decodable image: OCR result stands
+        except (binascii.Error, OSError, ValueError, Image.DecompressionBombError):
+            continue  # not a decodable (or absurdly large) image: OCR result stands
         for code in zxingcpp.read_barcodes(pixels):
             data = parse_h2_payload(code.text)
             if data:
