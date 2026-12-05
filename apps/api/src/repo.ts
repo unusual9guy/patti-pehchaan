@@ -54,6 +54,8 @@ export interface DoseGroupRow {
   quantity: number;
 }
 
+export type LabelJobStatus = "queued" | "rendered" | "sent" | "failed";
+
 export class Repo {
   constructor(readonly db: Db) {}
 
@@ -517,5 +519,33 @@ export class Repo {
       [patientId, from.toISOString(), to.toISOString()],
     );
     return r[0] ?? { total: 0, taken: 0, missed: 0 };
+  }
+
+  // ---------------- labels ----------------
+
+  async createLabelJob(a: {
+    householdId: string;
+    patientId: string;
+    medicineIds: string[];
+    copies: Record<string, number>;
+    language: Language;
+    requestedByMemberId: string | null;
+  }): Promise<{ id: string; status: LabelJobStatus }> {
+    const r = await this.db.query<{ id: string; status: LabelJobStatus }>(
+      `insert into public.label_jobs (household_id, patient_id, medicine_ids, copies, language, requested_by_member_id)
+       values ($1, $2, $3::uuid[], $4::jsonb, $5, $6) returning id, status`,
+      [a.householdId, a.patientId, a.medicineIds, JSON.stringify(a.copies), a.language, a.requestedByMemberId],
+    );
+    return r[0]!;
+  }
+
+  /** True when a row of this household was updated. */
+  async setLabelJobStatus(householdId: string, id: string, status: LabelJobStatus, extra: { r2Key?: string; error?: string } = {}): Promise<boolean> {
+    const r = await this.db.query<{ id: string }>(
+      `update public.label_jobs set status = $3, r2_key = coalesce($4, r2_key), error = $5
+       where household_id = $1 and id = $2 returning id`,
+      [householdId, id, status, extra.r2Key ?? null, extra.error ?? null],
+    );
+    return r.length > 0;
   }
 }

@@ -1,14 +1,18 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 import { pgliteDb } from "../src/db/pglite.js";
+import { Repo } from "../src/repo.js";
 
 /** Row-level security as Supabase applies it: role `authenticated`, auth.uid() from the JWT `sub`. */
 let raw: PGlite;
+let repo: Repo;
 const UID_A = "00000000-0000-0000-0000-00000000000a";
 const UID_B = "00000000-0000-0000-0000-00000000000b";
 
 beforeAll(async () => {
-  raw = (await pgliteDb()).raw;
+  const p = await pgliteDb();
+  raw = p.raw;
+  repo = new Repo(p.db);
   await raw.exec(`
     insert into households (id, name) values ('10000000-0000-0000-0000-000000000001', 'A'), ('10000000-0000-0000-0000-000000000002', 'B');
     insert into members (household_id, user_id, phone, role) values
@@ -56,5 +60,22 @@ describe("RLS", () => {
   it("server-only tables are invisible to app users; catalogue shows only reviewed rows", async () => {
     expect(await as(UID_A, "select * from conversations")).toEqual([]);
     expect((await as<{ generic_name: string }>(UID_A, "select generic_name from catalogue_entries")).map((r) => r.generic_name)).toEqual(["Paracetamol 500 mg"]);
+  });
+
+  it("label_jobs: non-member reads nothing, viewer cannot insert, repo filters by household", async () => {
+    const H1 = "10000000-0000-0000-0000-000000000001";
+    const H2 = "10000000-0000-0000-0000-000000000002";
+    const P1 = "20000000-0000-0000-0000-000000000001";
+    const job = await repo.createLabelJob({ householdId: H1, patientId: P1, medicineIds: [], copies: { a: 2 }, language: "en", requestedByMemberId: null });
+    expect(job.status).toBe("queued");
+    expect(await as(UID_B, "select * from label_jobs")).toEqual([]);
+    expect(await as(UID_A, "select id from label_jobs")).toHaveLength(1);
+    await expect(
+      as(UID_B, `insert into label_jobs (household_id, patient_id, language) values ('${H2}', '20000000-0000-0000-0000-000000000002', 'en')`),
+    ).rejects.toThrow(/row-level security/);
+    // wrong household cannot update
+    expect(await repo.setLabelJobStatus(H2, job.id, "rendered", { r2Key: "k" })).toBe(false);
+    expect(await repo.setLabelJobStatus(H1, job.id, "rendered", { r2Key: `households/${H1}/labels/${job.id}.pdf` })).toBe(true);
+    expect((await as<{ status: string }>(UID_A, "select status from label_jobs"))[0]?.status).toBe("rendered");
   });
 });

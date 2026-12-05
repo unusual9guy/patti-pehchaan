@@ -14,6 +14,9 @@ erDiagram
   households ||--o{ dose_events : "owns"
   households ||--o{ identification_requests : "owns"
   households ||--o{ alerts : "owns"
+  households ||--o{ label_jobs : "owns"
+  patients ||--o{ label_jobs : "labelled for"
+  members |o--o{ label_jobs : "requested_by_member_id"
   households ||--o{ consent_records : "owns"
   households ||--o{ subscriptions : "pays via"
   households |o--o{ conversations : "linked once signed up"
@@ -190,6 +193,19 @@ erDiagram
     timestamptz created_at
     timestamptz sent_at
   }
+  label_jobs {
+    uuid id PK
+    uuid household_id FK "cascade, indexed"
+    uuid patient_id FK "patients.id, cascade"
+    uuid_array medicine_ids "uuid[], default empty"
+    jsonb copies "medicine_id to copy count"
+    text language "en, hi or bn, default en"
+    text status "queued, rendered, sent, failed, default queued"
+    text r2_key "households/HID/labels/UUID.pdf, null until rendered"
+    text error
+    uuid requested_by_member_id FK "members.id, set null"
+    timestamptz created_at
+  }
   consent_records {
     uuid id PK
     uuid household_id FK "cascade"
@@ -239,7 +255,7 @@ erDiagram
   }
 ```
 
-`text_array` is Postgres `text[]` and `vector_1408` is pgvector `vector(1408)`; Mermaid type names stay single plain tokens. Migrations: `20261128000001_core.sql` (tables), `0002_rls.sql`, `0003_functions.sql`.
+`text_array` is Postgres `text[]` and `vector_1408` is pgvector `vector(1408)`; Mermaid type names stay single plain tokens. Migrations: `20261128000001_core.sql` (tables), `0002_rls.sql`, `0003_functions.sql`, `20261205000001_label_jobs.sql` (label_jobs, table and RLS).
 
 ## Database functions
 
@@ -255,7 +271,7 @@ erDiagram
 |---|---|---|
 | households | members | owner (update) |
 | members | members | owner |
-| patients, medicines, strips, reference_images, schedules, dose_events, identification_requests, alerts, consent_records, extractions | members | owner, co_caregiver |
+| patients, medicines, strips, reference_images, schedules, dose_events, identification_requests, alerts, consent_records, extractions, label_jobs | members | owner, co_caregiver |
 | subscriptions | members | server only |
 | catalogue_entries | any signed-in user, `seeded` or `approved` rows | server only |
 | conversations, inbound_messages, outbound_messages | nobody | server only (service role) |
