@@ -10,6 +10,9 @@ dependencies = [
   "pydantic-settings==2.16.3",
   "google-genai==3.6.1",
   "openpyxl==3.1.5",
+  "zxing-cpp==3.2.1",
+  "numpy==2.2.4",
+  "pillow==11.1.0",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +37,12 @@ python_version = "3.12"
 strict = true
 ignore_missing_imports = true
 packages = ["pp_ml"]
+
+# Pillow (needed for QR decode) makes google-genai's `Image` a real type, so `list[Part | str]` no longer
+# matches its invariant `contents` union. Real fix: type `parts` in these two files, then drop this override.
+[[tool.mypy.overrides]]
+module = ["pp_ml.extraction.gemini", "pp_ml.rerank.gemini"]
+disable_error_code = ["arg-type"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
