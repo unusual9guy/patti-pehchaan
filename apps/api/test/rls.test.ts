@@ -78,4 +78,14 @@ describe("RLS", () => {
     expect(await repo.setLabelJobStatus(H1, job.id, "rendered", { r2Key: `households/${H1}/labels/${job.id}.pdf` })).toBe(true);
     expect((await as<{ status: string }>(UID_A, "select status from label_jobs"))[0]?.status).toBe("rendered");
   });
+
+  it("qr_tokens: members read their household only, no public access", async () => {
+    const H1 = "10000000-0000-0000-0000-000000000001";
+    const med = (await raw.query<{ id: string }>(`select id from medicines where household_id = '${H1}'`)).rows[0]!.id;
+    await repo.mintQrToken(H1, med);
+    expect(await as(UID_A, "select id from qr_tokens")).toHaveLength(1);
+    expect(await as(UID_B, "select id from qr_tokens")).toEqual([]);
+    await expect(as(UID_B, `insert into qr_tokens (household_id, medicine_id, token) values ('${H1}', '${med}', 'x')`)).rejects.toThrow(/row-level security/);
+    expect((await raw.query<{ n: number }>(`select count(*)::int n from pg_policies where tablename = 'qr_tokens' and 'public' = any(roles)`)).rows[0]?.n).toBe(0);
+  });
 });

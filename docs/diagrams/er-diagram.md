@@ -17,6 +17,8 @@ erDiagram
   households ||--o{ label_jobs : "owns"
   patients ||--o{ label_jobs : "labelled for"
   members |o--o{ label_jobs : "requested_by_member_id"
+  households ||--o{ qr_tokens : "owns"
+  medicines ||--o{ qr_tokens : "labelled by"
   households ||--o{ consent_records : "owns"
   households ||--o{ subscriptions : "pays via"
   households |o--o{ conversations : "linked once signed up"
@@ -206,6 +208,14 @@ erDiagram
     uuid requested_by_member_id FK "members.id, set null"
     timestamptz created_at
   }
+  qr_tokens {
+    uuid id PK
+    uuid household_id FK "cascade, indexed"
+    uuid medicine_id FK "medicines.id, cascade, one live token each"
+    text token UK "base64url of 16 random bytes, no ids"
+    timestamptz revoked_at "null while live"
+    timestamptz created_at
+  }
   consent_records {
     uuid id PK
     uuid household_id FK "cascade"
@@ -255,7 +265,7 @@ erDiagram
   }
 ```
 
-`text_array` is Postgres `text[]` and `vector_1408` is pgvector `vector(1408)`; Mermaid type names stay single plain tokens. Migrations: `20261128000001_core.sql` (tables), `0002_rls.sql`, `0003_functions.sql`, `20261205000001_label_jobs.sql` (label_jobs, table and RLS).
+`text_array` is Postgres `text[]` and `vector_1408` is pgvector `vector(1408)`; Mermaid type names stay single plain tokens. Migrations: `20261128000001_core.sql` (tables), `0002_rls.sql`, `0003_functions.sql`, `20261205000001_label_jobs.sql` (label_jobs, table and RLS), `20261205000002_qr_tokens.sql` (qr_tokens, table and RLS).
 
 ## Database functions
 
@@ -272,6 +282,7 @@ erDiagram
 | households | members | owner (update) |
 | members | members | owner |
 | patients, medicines, strips, reference_images, schedules, dose_events, identification_requests, alerts, consent_records, extractions, label_jobs | members | owner, co_caregiver |
+| qr_tokens | members | server only (service role) |
 | subscriptions | members | server only |
 | catalogue_entries | any signed-in user, `seeded` or `approved` rows | server only |
 | conversations, inbound_messages, outbound_messages | nobody | server only (service role) |

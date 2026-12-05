@@ -2,6 +2,7 @@
  * All SQL lives here. Runs as the service role (bypasses RLS), so EVERY household-scoped query
  * filters by household_id explicitly. Table/column names match supabase/migrations exactly.
  */
+import { randomBytes } from "node:crypto";
 import type { ExtractResponse, Food, Frequency, Language, ScheduleSlot, Slot } from "@pp/shared";
 import { type Db, pgTextArray, pgVector } from "./db/db.js";
 
@@ -592,5 +593,45 @@ export class Repo {
       [householdId, id, status, extra.r2Key ?? null, extra.error ?? null],
     );
     return r.length > 0;
+  }
+
+  // ---------------- qr tokens ----------------
+
+  /** The medicine's live token, minting one if none. Throws when the medicine is not in this household. */
+  async mintQrToken(householdId: string, medicineId: string): Promise<string> {
+    const live = `select token from public.qr_tokens where household_id = $1 and medicine_id = $2 and revoked_at is null`;
+    const existing = await this.db.query<{ token: string }>(live, [householdId, medicineId]);
+    if (existing[0]) return existing[0].token;
+    await this.db.query(
+      `insert into public.qr_tokens (household_id, medicine_id, token)
+       select $1, m.id, $3 from public.medicines m where m.household_id = $1 and m.id = $2
+       on conflict do nothing`,
+      [householdId, medicineId, randomBytes(16).toString("base64url")],
+    );
+    const t = (await this.db.query<{ token: string }>(live, [householdId, medicineId]))[0]?.token;
+    if (!t) throw new Error("medicine not in household");
+    return t;
+  }
+
+  /** Public lookup by token only. Returns display fields, never ids; null for unknown, revoked or stopped. */
+  async resolveQrToken(token: string): Promise<{ displayName: string; strength: string | null } | null> {
+    const r = await this.db.query<{ display_name: string; strength: string | null }>(
+      `select m.display_name, m.strength
+       from public.qr_tokens q
+       join public.medicines m on m.id = q.medicine_id and m.household_id = q.household_id
+       where q.token = $1 and q.revoked_at is null and m.status <> 'stopped'`,
+      [token],
+    );
+    return r[0] ? { displayName: r[0].display_name, strength: r[0].strength } : null;
+  }
+
+  /** Revokes the medicine's live tokens; returns how many. */
+  async revokeQrTokens(householdId: string, medicineId: string): Promise<number> {
+    const r = await this.db.query<{ id: string }>(
+      `update public.qr_tokens set revoked_at = now()
+       where household_id = $1 and medicine_id = $2 and revoked_at is null returning id`,
+      [householdId, medicineId],
+    );
+    return r.length;
   }
 }
