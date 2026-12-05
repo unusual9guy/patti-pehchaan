@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { TEMPLATES, type Language, type TemplateName } from "@pp/shared";
 import type { Config } from "./config.js";
-import type { Clock, JobQueue, MediaStore, MlClient, OutMsg, WhatsAppClient } from "./ports.js";
+import type { Clock, JobQueue, MediaStore, MlClient, OutMsg, PdfRenderer, WhatsAppClient } from "./ports.js";
 import type { Repo } from "./repo.js";
 
 const require = createRequire(import.meta.url);
@@ -37,6 +37,7 @@ export interface Deps {
   wa: WhatsAppClient;
   ml: MlClient;
   store: MediaStore;
+  pdf: PdfRenderer;
   queue: JobQueue;
   clock: Clock;
   log: Log;

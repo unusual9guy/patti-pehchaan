@@ -6,7 +6,6 @@ import { BossQueue, MemoryQueue } from "./adapters/queue.js";
 import { ChromiumPdf } from "./adapters/pdf-chromium.js";
 import { FakePdf } from "./adapters/pdf-fake.js";
 import { MemoryStore, R2Store } from "./adapters/storage.js";
-import type { PdfRenderer } from "./ports.js";
 import type { Config } from "./config.js";
 import { consoleLog, type Deps, type Log } from "./context.js";
 import { pgliteDb } from "./db/pglite.js";
@@ -14,7 +13,7 @@ import { postgresDb } from "./db/postgres.js";
 import { Repo } from "./repo.js";
 
 /** Wires real adapters where keys exist, local fakes otherwise (see Config.stubs). */
-export async function buildDeps(config: Config, log: Log = consoleLog): Promise<Deps & { pdf: PdfRenderer }> {
+export async function buildDeps(config: Config, log: Log = consoleLog): Promise<Deps> {
   const clock = { now: () => new Date() };
   const db = config.DATABASE_URL ? postgresDb(config.DATABASE_URL) : (await pgliteDb(config.PGLITE_DIR)).db;
   const wa = config.stubs.whatsapp

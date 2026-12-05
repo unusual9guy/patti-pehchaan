@@ -19,7 +19,8 @@ export type OutMsg =
       language: Language;
       bodyParams: string[];
       quickReplyPayloads?: string[];
-    };
+    }
+  | { kind: "document"; url: string; filename: string; caption?: string };
 
 export interface MediaBlob {
   bytes: Uint8Array;
@@ -73,6 +74,7 @@ export const JOBS = {
   escalate: "dose.escalate", // tell caregivers about an unconfirmed dose
   expiryScan: "alerts.expiry_scan", // daily expiry + refill scan
   digest: "digest.weekly", // weekly caregiver digest
+  labelRender: "label.render", // render a label sheet PDF and send it as a WhatsApp document
 } as const;
 export type JobName = (typeof JOBS)[keyof typeof JOBS];
 

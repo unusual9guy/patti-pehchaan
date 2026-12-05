@@ -1,4 +1,5 @@
 import { FakeMl } from "../src/adapters/ml-fake.js";
+import { FakePdf } from "../src/adapters/pdf-fake.js";
 import { MemoryQueue } from "../src/adapters/queue.js";
 import { MemoryStore } from "../src/adapters/storage.js";
 import { FakeWhatsApp, renderText } from "../src/adapters/whatsapp-fake.js";
@@ -22,7 +23,7 @@ export async function harness(start = "2026-11-28T03:00:00Z") {
   const store = new MemoryStore();
   const queue = new MemoryQueue(clock.now);
   const config = loadConfig({ APP_ENV: "test", WA_APP_SECRET: SECRET } as NodeJS.ProcessEnv);
-  const d: Deps = { config, repo: new Repo(db), wa, ml, store, queue, clock, log: silentLog };
+  const d: Deps = { config, repo: new Repo(db), wa, ml, store, queue, clock, log: silentLog, pdf: new FakePdf() };
   await registerWorkers(d, { schedules: false });
   const app = createApp(d);
   let n = 0;

@@ -255,7 +255,38 @@ sequenceDiagram
   end
 ```
 
-## 6. Payments (planned, not built)
+## 6. Label sheet
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Q as pg-boss label.render
+  participant J as jobs labelRenderJob
+  participant DB as Postgres
+  participant PDF as PdfRenderer
+  participant R2 as R2 MediaStore
+  participant WA as WhatsApp Cloud API
+  actor CG as Requesting caregiver
+
+  Q->>J: label.render householdId, jobId
+  J->>DB: label_jobs by household_id and id, requester phone
+  J->>DB: active medicines of the patient, latest strip, active schedule, all filtered by household_id
+  J->>PDF: render(renderLabelSheetHtml of LabelModels)
+  PDF-->>J: A4 PDF bytes
+  J->>R2: put households/HID/labels/JOB.pdf
+  J->>DB: label_jobs status rendered, r2_key
+  J->>R2: signedUrl 1 h
+  J->>WA: document pehchaan-labels.pdf, logged in outbound_messages kind document
+  WA->>CG: PDF label sheet
+  alt render or send fails
+    J->>DB: label_jobs status failed, error
+    J-->>Q: rethrow, retried per JOB_POLICY
+  else
+    J->>DB: label_jobs status sent
+  end
+```
+
+## 7. Payments (planned, not built)
 
 ```mermaid
 sequenceDiagram

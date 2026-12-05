@@ -66,6 +66,12 @@ export function toGraphPayload(to: string, msg: OutMsg): Record<string, unknown>
           action: { button: msg.button, sections: [{ title: "Options", rows: msg.rows }] },
         },
       };
+    case "document":
+      return {
+        ...base,
+        type: "document",
+        document: { link: msg.url, filename: msg.filename, ...(msg.caption ? { caption: msg.caption } : {}) },
+      };
     case "template":
       return {
         ...base,

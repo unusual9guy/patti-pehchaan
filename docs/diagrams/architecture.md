@@ -26,7 +26,7 @@ flowchart LR
     AUTH["Supabase Auth<br/>planned, dashboard login"]
   end
 
-  R2[("Cloudflare R2<br/>bucket patti-pehchaan-private<br/>households/HID/strips/UUID.jpg<br/>households/HID/queries/UUID.jpg")]
+  R2[("Cloudflare R2<br/>bucket patti-pehchaan-private<br/>households/HID/strips/UUID.jpg<br/>households/HID/queries/UUID.jpg<br/>households/HID/labels/JOB.pdf")]
   GEM["Gemini API<br/>gemini-2.5-flash<br/>structured JSON, temperature 0"]
   VTX["Vertex AI multimodal embeddings<br/>1408 dims<br/>planned, stub until GCP project"]
   RZP["Razorpay subscriptions<br/>planned"]
@@ -36,7 +36,7 @@ flowchart LR
   PT -->|"Taken, Later, Skip"| WA
   WA -->|"POST webhook JSON<br/>X-Hub-Signature-256 HMAC-SHA256"| API
   API -->|"200 ok fast, then enqueue wa.inbound<br/>singletonKey in:wamid"| BOSS
-  BOSS -->|"wa.inbound, image.embed,<br/>reminder.send, dose.escalate,<br/>dose.expand_day, alerts.expiry_scan,<br/>digest.weekly"| WRK
+  BOSS -->|"wa.inbound, image.embed,<br/>reminder.send, dose.escalate,<br/>dose.expand_day, alerts.expiry_scan,<br/>digest.weekly, label.render"| WRK
   WRK -->|"GET media-id, GET url<br/>POST phone-number-id/messages<br/>timeout 15 s"| WA
   WA -->|"messages, templates"| CG
   WA -->|"reminders"| PT
@@ -75,8 +75,9 @@ flowchart LR
 | `dose.escalate` | expand | `{ patientId, scheduledFor ISO }` | 3, 20 s, 60 s | alert `dedupe_key unconfirmed:patient:time` |
 | `alerts.expiry_scan` | cron `0 9 * * *` IST | `{}` | 2, 300 s, 900 s | alert `dedupe_key type:strip_id` |
 | `digest.weekly` | cron `0 19 * * 0` IST | `{}` | 2, 300 s, 900 s | none (weekly) |
+| `label.render` | label request (`label_jobs` row) | `{ householdId, jobId }` | 3, 30 s, 180 s | `label_jobs.status` queued, rendered, sent or failed; a `sent` job is skipped. Sends the PDF as a WhatsApp `document` (signed R2 URL, `pehchaan-labels.pdf`) |
 
-Retry policy is `JOB_POLICY` in `apps/api/src/adapters/queue.ts`. A send that fails is written to `outbound_messages` with `status = failed` and does not fail the job. An error inside `wa.inbound` replies `error_generic` to the sender and is logged.
+Retry policy is `JOB_POLICY` in `apps/api/src/adapters/queue.ts`. `label.render` is the exception: a failed render or send sets `label_jobs.status = failed` with the error and rethrows so pg-boss retries. A send that fails is written to `outbound_messages` with `status = failed` and does not fail the job. An error inside `wa.inbound` replies `error_generic` to the sender and is logged.
 
 ## PII handling
 
