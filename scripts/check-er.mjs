@@ -1,7 +1,8 @@
-// Fails when docs/diagrams/er-diagram.md drifts from the core migration (tables, column names, order).
-import { readFileSync } from "node:fs";
+// Fails when docs/diagrams/er-diagram.md drifts from the migrations (tables, column names, order).
+import { readdirSync, readFileSync } from "node:fs";
 
-const sql = readFileSync("supabase/migrations/20261128000001_core.sql", "utf8");
+const dir = "supabase/migrations/";
+const sql = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort().map((f) => readFileSync(dir + f, "utf8")).join("\n");
 const md = readFileSync("docs/diagrams/er-diagram.md", "utf8");
 let bad = 0;
 const tables = [...sql.matchAll(/create table public\.(\w+) \(([\s\S]*?)\n\);/g)];
