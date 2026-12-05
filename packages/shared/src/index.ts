@@ -7,3 +7,4 @@ export * from "./alerts.js";
 export * from "./label.js";
 export * from "./whatsapp.js";
 export * from "./i18n/index.js";
+export * from "./label-sheet.js";
